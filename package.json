@@ -7,6 +7,8 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/src/index.js",
     "start:http": "node dist/src/index.js --http",
+    "app": "node dist/src/app/main.js",
+    "app:dev": "tsx src/app/main.ts",
     "dev": "tsx src/index.ts",
     "test": "vitest run",
     "demo": "tsx examples/demo.ts",

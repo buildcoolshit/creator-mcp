@@ -47,6 +47,8 @@ npm run demo
 
 You should see five numbered sections (analytics, best time to post, comments, deadlines, captions) and, at the end, `✔ All 5 tools ran in mock mode`.
 
+Prefer clicking to reading JSON? Run `npm run app`: it opens the Creator MCP app in your browser with the same sample data, plus a **Your AIs** page that shows the exact setup for each AI below with your path already filled in.
+
 That data is **sample data**. Every result says `source: "mock"`, and nothing has touched your accounts. Mock mode stays on until you set `CREATOR_MCP_MOCK=0`.
 
 ## 3. Connect your AI

@@ -82,6 +82,7 @@ Full input/output reference: [docs/architecture.md](docs/architecture.md#tools-a
    npm install
    npm run build
    npm run demo      # all 5 tools against labelled mock data
+   npm run app       # opens the Creator MCP app in your browser
    ```
 
 2. **Connect your AI.** Claude Desktop, Claude Code, Codex and Cursor run it on your own computer. Claude Duet, Claude on claude.ai and ChatGPT reach it through Tailscale, with a secret token. Every client has its own short section in the **[setup guide](docs/SETUP.md)**.
@@ -97,6 +98,17 @@ section of docs/SETUP.md for this client. Stay in mock mode (CREATOR_MCP_MOCK=1)
 demo works. Never ask me to paste API keys or tokens into this chat: I will put them in
 .env myself. When connected, call best_time_to_post and tell me the source it reports.
 ```
+
+## The app
+
+`npm run app` opens a small dashboard at `http://127.0.0.1:8788`, in the style of [Limmr](https://github.com/afknavs/limmr):
+
+- **Home:** typical engagement, best time to post, deadlines this week, an engagement-by-hour heatmap, and the mood of your latest post's comments.
+- **Posts, Best time, Comments, Deadlines, Captions:** one page per tool, with copy buttons for captions and reply ideas.
+- **Accounts:** whether each connector is set up (yes or no only, never the key) and the exact steps and `.env` lines to connect it.
+- **Your AIs:** copy-ready setup for Claude, Claude Duet, ChatGPT, Codex and Cursor, with this computer's real path already filled in.
+
+It runs the same read-only tools your AI uses, so both always show the same numbers. It only listens on your own computer, and a "sample data" label stays on screen until you switch to real data.
 
 ## Where it runs
 
@@ -246,7 +258,9 @@ creator-mcp/
 │   ├── types.ts            # shared contract: data + result envelope types
 │   ├── tools/              # 5 tools + pure logic; optional Claude caption engine (caption-llm.ts)
 │   ├── connectors/         # instagram, youtube, github, calendar, mock-data
+│   ├── app/                # npm run app: local API for the dashboard
 │   └── lib/                # config, logger, cache, errors, result, validation, time
+├── app/                    # the dashboard UI (plain HTML, CSS, JS)
 ├── tests/                  # vitest: logic, tools, mock connectors, server, caption engine
 ├── examples/               # demo.ts, claude_desktop_config.json
 ├── docs/                   # SETUP (connect any AI), DOT (Linux + Tailscale), security, architecture, connectors

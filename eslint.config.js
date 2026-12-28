@@ -16,6 +16,25 @@ export default tseslint.config(
     },
   },
   {
+    // The app UI runs in the browser.
+    files: ["app/**/*.js"],
+    languageOptions: {
+      sourceType: "module",
+      globals: {
+        window: "readonly",
+        document: "readonly",
+        navigator: "readonly",
+        location: "readonly",
+        localStorage: "readonly",
+        fetch: "readonly",
+        Intl: "readonly",
+        Node: "readonly",
+        setTimeout: "readonly",
+        clearTimeout: "readonly",
+      },
+    },
+  },
+  {
     // The demo prints to stdout on purpose.
     files: ["examples/**/*.ts"],
     rules: { "no-console": "off" },
