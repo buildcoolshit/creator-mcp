@@ -1,0 +1,52 @@
+{
+  "name": "creator-mcp",
+  "version": "0.1.0",
+  "description": "One MCP server for a creator's whole workflow: Instagram, YouTube, GitHub and Google Calendar for Claude and ChatGPT.",
+  "main": "dist/src/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/index.js",
+    "start:http": "node dist/src/index.js --http",
+    "dev": "tsx src/index.ts",
+    "test": "vitest run",
+    "demo": "tsx examples/demo.ts",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "creator",
+    "instagram",
+    "youtube",
+    "github",
+    "google-calendar",
+    "claude"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "bin": {
+    "creator-mcp": "dist/src/index.js"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

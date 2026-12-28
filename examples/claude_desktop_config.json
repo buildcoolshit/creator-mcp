@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "creator-mcp": {
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/creator-mcp/dist/src/index.js"],
+      "env": {
+        "CREATOR_MCP_MOCK": "1"
+      }
+    }
+  }
+}
