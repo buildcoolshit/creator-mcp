@@ -39,6 +39,7 @@ AI client ──MCP──▶ server ──▶ tool handler ──▶ pure logic
 | `src/tools/caption-logic.ts` | `draftCaptions()`: seeded template engine; `normalizeHashtags()`, `assembleFullCaption()`. |
 | `src/tools/caption-llm.ts` | Optional Claude caption engine (`CREATOR_MCP_CAPTION_ENGINE=llm`) with validation and template fallback. |
 | `src/app/handler.ts`, `src/app/main.ts`, `app/` | The local app (`npm run app`): static UI plus a JSON API on 127.0.0.1 that calls the same tools via `runTool`. Host check and same-origin POSTs only. |
+| `mac/` | The Mac app: `CreatorMCP.swift` (AppKit + WebKit window that starts the bundled Node server on a free 127.0.0.1 port and stops it on quit), `build.sh` (bundles Node + server, compiles, signs ad hoc, zips), `make-icon.swift`, `Info.plist`. |
 | `src/lib/http-auth.ts` | HTTP-mode token check (bearer header or `/mcp/<token>`), startup guard for real data. |
 | `src/lib/dotenv.ts` | Minimal `.env` loader (never overrides set vars; blank values count as unset). |
 | `src/connectors/types.ts` | `SocialConnector`, `DeadlineConnector`, `ConnectorRegistry`. |

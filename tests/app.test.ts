@@ -1,7 +1,7 @@
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { createAppHandler, isAllowedRequest } from "../src/app/handler.js";
+import { connectSnippets, createAppHandler, isAllowedRequest } from "../src/app/handler.js";
 import { loadConfig } from "../src/lib/config.js";
 
 const SECRET = "ghp_" + "x".repeat(36);
@@ -93,5 +93,22 @@ describe("Creator MCP app", () => {
         port,
       ),
     ).toBe(true);
+  });
+
+  it("points AI setup at the Mac app's own Node and settings file when bundled", () => {
+    const root = "/Applications/Creator MCP.app/Contents/Resources/server";
+    const prev = process.env.CREATOR_MCP_ENV_FILE;
+    process.env.CREATOR_MCP_ENV_FILE = "/Users/x/Library/Application Support/Creator MCP/.env";
+    try {
+      const c = connectSnippets(root, 8787);
+      expect(c.mac_app).toBe(true);
+      const cfg = JSON.parse(c.claude_desktop).mcpServers["creator-mcp"];
+      expect(cfg.command).toBe(process.execPath);
+      expect(cfg.env.CREATOR_MCP_ENV_FILE).toContain("Application Support/Creator MCP/.env");
+      expect(connectSnippets("/Users/x/creator-mcp", 8787).claude_code).toContain("-- node ");
+    } finally {
+      if (prev === undefined) delete process.env.CREATOR_MCP_ENV_FILE;
+      else process.env.CREATOR_MCP_ENV_FILE = prev;
+    }
   });
 });

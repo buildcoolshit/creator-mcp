@@ -22,7 +22,7 @@ function openBrowser(url: string): void {
 }
 
 async function main(): Promise<void> {
-  loadDotEnv();
+  loadDotEnv(process.env.CREATOR_MCP_ENV_FILE || undefined);
   const config = loadConfig();
   setLogLevel(config.logLevel);
   const port = Number(process.env.CREATOR_MCP_APP_PORT ?? 8788) || 8788;
@@ -41,6 +41,12 @@ async function main(): Promise<void> {
   const stop = () => server.close(() => process.exit(0));
   process.on("SIGINT", stop);
   process.on("SIGTERM", stop);
+  if (process.env.CREATOR_MCP_EXIT_WITH_PARENT === "1") {
+    // Started by the Mac app: its pipe closes when it quits, so never outlive it.
+    process.stdin.on("end", () => process.exit(0));
+    process.stdin.on("error", () => process.exit(0));
+    process.stdin.resume();
+  }
 }
 
 main().catch((err: unknown) => {

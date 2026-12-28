@@ -116,7 +116,7 @@ async function startHttp(config: Config): Promise<() => Promise<void>> {
 }
 
 async function main(): Promise<void> {
-  loadDotEnv();
+  loadDotEnv(process.env.CREATOR_MCP_ENV_FILE || undefined);
   const config = loadConfig();
   setLogLevel(config.logLevel);
 

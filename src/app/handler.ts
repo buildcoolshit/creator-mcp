@@ -105,38 +105,46 @@ export async function buildHeatmap(
   return { cells, posts: posts.length };
 }
 
-/** Copy-ready setup snippets for each AI, using this install's real path. No secrets inside. */
+/** True when running from inside the Mac app bundle (Creator MCP.app/Contents/Resources/server). */
+export function inMacApp(root: string): boolean {
+  return root.includes(".app/Contents/Resources/");
+}
+
+/**
+ * Copy-ready setup snippets for each AI, using this install's real path. No secrets inside.
+ * From the Mac app they use the app's own bundled Node and its settings file, so nothing else is needed.
+ */
 export function connectSnippets(root: string, httpPort: number) {
   const entry = join(root, "dist", "src", "index.js");
+  const mac = inMacApp(root);
+  const command = mac ? process.execPath : "node";
+  const env: Record<string, string> = mac
+    ? { CREATOR_MCP_ENV_FILE: process.env.CREATOR_MCP_ENV_FILE ?? "" }
+    : { CREATOR_MCP_MOCK: "1" };
+  const envFlags = Object.entries(env)
+    .map(([k, v]) => `-e ${k}=${JSON.stringify(v)}`)
+    .join(" ");
+  const tomlEnv = Object.entries(env)
+    .map(([k, v]) => `${k} = ${JSON.stringify(v)}`)
+    .join(", ");
+  const serverJson = JSON.stringify({ mcpServers: { "creator-mcp": { command, args: [entry], env } } }, null, 2);
   return {
     entry,
+    mac_app: mac,
     built: existsSync(entry),
-    claude_desktop: JSON.stringify(
-      {
-        mcpServers: {
-          "creator-mcp": { command: "node", args: [entry], env: { CREATOR_MCP_MOCK: "1" } },
-        },
-      },
-      null,
-      2,
-    ),
+    claude_desktop: serverJson,
     claude_desktop_config_path:
       process.platform === "win32"
         ? "%APPDATA%\\Claude\\claude_desktop_config.json"
         : "~/Library/Application Support/Claude/claude_desktop_config.json",
-    claude_code: `claude mcp add creator-mcp --scope user -e CREATOR_MCP_MOCK=1 -- node "${entry}"`,
-    codex: `[mcp_servers.creator-mcp]\ncommand = "node"\nargs = [${JSON.stringify(entry)}]\nenv = { CREATOR_MCP_MOCK = "1" }`,
-    cursor: JSON.stringify(
-      {
-        mcpServers: {
-          "creator-mcp": { command: "node", args: [entry], env: { CREATOR_MCP_MOCK: "1" } },
-        },
-      },
-      null,
-      2,
-    ),
+    claude_code: `claude mcp add creator-mcp --scope user ${envFlags} -- ${mac ? JSON.stringify(command) : "node"} ${JSON.stringify(entry)}`,
+    codex: `[mcp_servers.creator-mcp]\ncommand = ${JSON.stringify(command)}\nargs = [${JSON.stringify(entry)}]\nenv = { ${tomlEnv} }`,
+    cursor: serverJson,
     hosted: {
-      start: "npm run start:http",
+      start: mac
+        ? `CREATOR_MCP_ENV_FILE=${JSON.stringify(env.CREATOR_MCP_ENV_FILE)} ${JSON.stringify(command)} ${JSON.stringify(entry)} --http`
+        : "npm run start:http",
+      env_file: mac ? env.CREATOR_MCP_ENV_FILE : ".env",
       funnel: `tailscale funnel --bg ${httpPort}`,
       url_template: "https://<machine>.<tailnet>.ts.net/mcp/<your CREATOR_MCP_HTTP_TOKEN>",
       token_configured: Boolean(process.env.CREATOR_MCP_HTTP_TOKEN?.trim()),
@@ -160,7 +168,13 @@ export function createAppHandler(opts: AppOptions) {
     const path = url.pathname;
     try {
       if (path === "/api/status" && req.method === "GET") {
-        return sendJson(res, 200, { ...statusSnapshot(config), now: (opts.now?.() ?? new Date()).toISOString() });
+        return sendJson(res, 200, {
+          ...statusSnapshot(config),
+          now: (opts.now?.() ?? new Date()).toISOString(),
+          // Where settings live (a path, never the contents).
+          env_file: process.env.CREATOR_MCP_ENV_FILE || join(process.cwd(), ".env"),
+          mac_app: inMacApp(root),
+        });
       }
       if (path === "/api/connect" && req.method === "GET") {
         return sendJson(res, 200, connectSnippets(root, httpPort));

@@ -777,7 +777,7 @@ const ACCOUNTS = {
       "Use an Instagram Business or Creator account linked to a Facebook Page.",
       "Create an app at developers.facebook.com and add the Instagram Graph API.",
       "Generate a token with instagram_basic and instagram_manage_insights, then exchange it for a long-lived one (about 60 days).",
-      "Put the token and your Instagram user ID in .env, set CREATOR_MCP_MOCK=0, restart.",
+      "Put the token and your Instagram user ID in your settings file, set CREATOR_MCP_MOCK=0, restart.",
     ],
   },
   youtube: {
@@ -789,7 +789,7 @@ const ACCOUNTS = {
       "In Google Cloud, create a project and enable YouTube Data API v3.",
       "Create an API key (restrict it to that API).",
       "Find your channel ID in YouTube Studio → Settings → Channel → Advanced.",
-      "Put both in .env, set CREATOR_MCP_MOCK=0, restart.",
+      "Put both in your settings file, set CREATOR_MCP_MOCK=0, restart.",
     ],
   },
   github: {
@@ -799,7 +799,7 @@ const ACCOUNTS = {
     env: ["GITHUB_TOKEN", "GITHUB_USERNAME"],
     steps: [
       "Create a fine-grained token at github.com/settings/tokens with read-only Metadata and Issues access (optional, but needed for private repos and assigned issues).",
-      "Put it and your username in .env, set CREATOR_MCP_MOCK=0, restart.",
+      "Put it and your username in your settings file, set CREATOR_MCP_MOCK=0, restart.",
     ],
   },
   calendar: {
@@ -810,7 +810,7 @@ const ACCOUNTS = {
     steps: [
       "In Google Cloud, enable the Calendar API and create a service account with a JSON key.",
       "Share your calendar with the service account's email (See all event details).",
-      "Put the calendar ID and the path to the JSON key in .env, set CREATOR_MCP_MOCK=0, restart.",
+      "Put the calendar ID and the path to the JSON key in your settings file, set CREATOR_MCP_MOCK=0, restart.",
     ],
   },
 };
@@ -844,12 +844,19 @@ function pageAccount(el, id) {
       ),
       h("h2", {}, "Connect it"),
       h("ol", { class: "steps" }, ...a.steps.map((s) => h("li", {}, s))),
-      h("h2", {}, "What goes in .env"),
-      codeBlock(a.env.map((e) => `${e}=`).join("\n") + "\nCREATOR_MCP_MOCK=0", ".env lines"),
+      h("h2", {}, "What goes in your settings file"),
+      st?.mac_app
+        ? h(
+            "p",
+            { class: "muted" },
+            "In the menu bar choose Creator MCP → Edit Settings (.env)…, fill in these lines, save, then choose Restart Server.",
+          )
+        : h("p", { class: "muted" }, "Add these lines to the .env file in the creator-mcp folder, then restart."),
+      codeBlock(a.env.map((e) => `${e}=`).join("\n") + "\nCREATOR_MCP_MOCK=0", "Settings lines"),
       h(
         "p",
         { class: "small muted" },
-        "Keys stay in .env on this computer. The app only ever shows whether they're set, never their values.",
+        `Keys stay in ${st?.env_file || ".env"} on this computer. The app only ever shows whether they're set, never their values.`,
       ),
       h(
         "a",
@@ -899,10 +906,13 @@ async function pageAI(el, id) {
         h(
           "li",
           {},
-          c.hosted.token_configured ? "Access token: set ✓" : "Add an access token to .env:",
+          c.hosted.token_configured ? "Access token: set ✓" : "Add an access token to your settings file:",
           c.hosted.token_configured
             ? null
-            : codeBlock('echo "CREATOR_MCP_HTTP_TOKEN=$(openssl rand -hex 24)" >> .env', "Command"),
+            : codeBlock(
+                `echo "CREATOR_MCP_HTTP_TOKEN=$(openssl rand -hex 24)" >> ${c.mac_app ? JSON.stringify(c.hosted.env_file) : ".env"}`,
+                "Command",
+              ),
         ),
         h("li", {}, "Start HTTP mode and leave it running:", codeBlock(c.hosted.start, "Command")),
         h("li", {}, "Publish it with Funnel (in a second terminal):", codeBlock(c.hosted.funnel, "Command")),

@@ -110,6 +110,15 @@ demo works. Never ask me to paste API keys or tokens into this chat: I will put 
 
 It runs the same read-only tools your AI uses, so both always show the same numbers. It only listens on your own computer, and a "sample data" label stays on screen until you switch to real data.
 
+### Mac app
+
+The same app also comes as a normal Mac app, **Creator MCP.app**. It carries its own copy of Node.js, so the person using it needs no Node, npm or terminal.
+
+- **Build it:** `./mac/build.sh` (needs Xcode command line tools and the official Node.js from nodejs.org). It writes `dist-mac/Creator MCP.app` and a zip. Set `ARCH=x86_64` for Intel Macs or `ARCH=universal` for both.
+- **Settings** live in `~/Library/Application Support/Creator MCP/.env`. Open it from the menu bar: **Creator MCP → Edit Settings (.env)…**, then **Restart Server**.
+- **Your AIs** pages inside the app give setup that points at the app's own Node, so Claude Desktop, Claude Code, Codex and Cursor work without installing anything else. Keep the app in `/Applications` so those paths stay valid.
+- **First open:** the app isn't notarized by Apple yet, so macOS warns the first time. Open **System Settings → Privacy & Security** and click **Open Anyway**.
+
 ## Where it runs
 
 | Setup | How it works | Guide |
@@ -261,6 +270,7 @@ creator-mcp/
 │   ├── app/                # npm run app: local API for the dashboard
 │   └── lib/                # config, logger, cache, errors, result, validation, time
 ├── app/                    # the dashboard UI (plain HTML, CSS, JS)
+├── mac/                    # the Mac app: Swift window + build script
 ├── tests/                  # vitest: logic, tools, mock connectors, server, caption engine
 ├── examples/               # demo.ts, claude_desktop_config.json
 ├── docs/                   # SETUP (connect any AI), DOT (Linux + Tailscale), security, architecture, connectors
