@@ -1,5 +1,6 @@
-// Renders the Creator MCP app icon at every size macOS needs, into an .iconset folder.
+// Renders the Astro app icon at every size macOS needs, into an .iconset folder.
 // Usage: swift mac/make-icon.swift <out.iconset>
+// The mark matches app/icon.svg: a four-point star with a small accent dot in orbit.
 import AppKit
 
 let out = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
@@ -14,16 +15,24 @@ func render(_ px: Int) -> Data {
     let s = CGFloat(px) / 1024
     // macOS icon grid: 824pt rounded square centred in 1024.
     let tile = NSRect(x: 100 * s, y: 100 * s, width: 824 * s, height: 824 * s)
-    NSColor(red: 0.09, green: 0.09, blue: 0.09, alpha: 1).setFill()
+    NSColor(red: 0.08, green: 0.08, blue: 0.08, alpha: 1).setFill()
     NSBezierPath(roundedRect: tile, xRadius: 185 * s, yRadius: 185 * s).fill()
-    let light = NSColor(red: 0.93, green: 0.93, blue: 0.93, alpha: 1)
-    let accent = NSColor(red: 0.90, green: 0.33, blue: 0.24, alpha: 1)
-    // Mark: a tall bar and two stacked blocks (the lower one in accent), like the in-app logo.
-    light.setFill()
-    NSBezierPath(roundedRect: NSRect(x: 300 * s, y: 300 * s, width: 180 * s, height: 424 * s), xRadius: 26 * s, yRadius: 26 * s).fill()
-    NSBezierPath(roundedRect: NSRect(x: 544 * s, y: 544 * s, width: 180 * s, height: 180 * s), xRadius: 26 * s, yRadius: 26 * s).fill()
-    accent.setFill()
-    NSBezierPath(roundedRect: NSRect(x: 544 * s, y: 300 * s, width: 180 * s, height: 180 * s), xRadius: 26 * s, yRadius: 26 * s).fill()
+
+    // Star: four points joined by curves pulled toward the centre (y grows upward here).
+    let c = NSPoint(x: 480 * s, y: 480 * s)
+    let r = 250 * s, k = 30 * s
+    let star = NSBezierPath()
+    star.move(to: NSPoint(x: c.x, y: c.y + r))
+    star.curve(to: NSPoint(x: c.x + r, y: c.y), controlPoint1: NSPoint(x: c.x + k, y: c.y + k), controlPoint2: NSPoint(x: c.x + k, y: c.y + k))
+    star.curve(to: NSPoint(x: c.x, y: c.y - r), controlPoint1: NSPoint(x: c.x + k, y: c.y - k), controlPoint2: NSPoint(x: c.x + k, y: c.y - k))
+    star.curve(to: NSPoint(x: c.x - r, y: c.y), controlPoint1: NSPoint(x: c.x - k, y: c.y - k), controlPoint2: NSPoint(x: c.x - k, y: c.y - k))
+    star.curve(to: NSPoint(x: c.x, y: c.y + r), controlPoint1: NSPoint(x: c.x - k, y: c.y + k), controlPoint2: NSPoint(x: c.x - k, y: c.y + k))
+    star.close()
+    NSColor(red: 0.93, green: 0.93, blue: 0.93, alpha: 1).setFill()
+    star.fill()
+
+    NSColor(red: 0.90, green: 0.33, blue: 0.24, alpha: 1).setFill()
+    NSBezierPath(ovalIn: NSRect(x: 690 * s, y: 690 * s, width: 80 * s, height: 80 * s)).fill()
     NSGraphicsContext.restoreGraphicsState()
     return rep.representation(using: .png, properties: [:])!
 }

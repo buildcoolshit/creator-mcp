@@ -40,7 +40,7 @@ export function redact(value: unknown, depth = 0): unknown {
 }
 
 function initialLevel(): LogLevel {
-  const v = (process.env.CREATOR_MCP_LOG_LEVEL ?? "info").toLowerCase();
+  const v = (process.env.ASTRO_LOG_LEVEL ?? "info").toLowerCase();
   return (v in LEVELS ? v : "info") as LogLevel;
 }
 

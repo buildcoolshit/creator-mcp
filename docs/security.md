@@ -1,12 +1,12 @@
 # Security & permissions
 
-Creator MCP connects an AI client to accounts a creator cares about. The defaults are chosen so that a fresh install can't change anything, leak anything, or pretend sample data is real.
+Astro connects an AI client to accounts a creator cares about. The defaults are chosen so that a fresh install can't change anything, leak anything, or pretend sample data is real.
 
 ## 1. Read-only by default
 
 - **v1 has no write tools.** All five tools are registered with `readOnly: true` and only call read endpoints. Nothing is posted, edited, scheduled, replied to or deleted.
-- `CREATOR_MCP_ALLOW_WRITES` exists in config (default off) and is **reserved**. In v1 it changes nothing: there is no write code to enable.
-- Future write tools (see the roadmap) will need both `CREATOR_MCP_ALLOW_WRITES=1` and a per-tool confirmation step.
+- `ASTRO_ALLOW_WRITES` exists in config (default off) and is **reserved**. In v1 it changes nothing: there is no write code to enable.
+- Future write tools (see the roadmap) will need both `ASTRO_ALLOW_WRITES=1` and a per-tool confirmation step.
 
 ## 2. Official APIs only
 
@@ -26,7 +26,7 @@ Creator MCP connects an AI client to accounts a creator cares about. The default
 - Logs go to **stderr only**. In stdio mode, stdout carries the MCP protocol and must stay clean.
 - The logger **redacts** secret-looking fields (tokens, keys, authorization headers, service account material) before writing.
 - The config object is never logged.
-- Level is controlled by `CREATOR_MCP_LOG_LEVEL` (`debug` | `info` | `warn` | `error`, default `info`).
+- Level is controlled by `ASTRO_LOG_LEVEL` (`debug` | `info` | `warn` | `error`, default `info`).
 
 You can check this yourself:
 
@@ -37,20 +37,20 @@ grep -rnE "(TOKEN|API_KEY|SERVICE_ACCOUNT)" src/ | grep -i log
 
 ## 5. Mock data is always labelled
 
-Mock mode (`CREATOR_MCP_MOCK=1`, the default) serves realistic sample data so the demo works with zero keys. Every mock result carries all three labels:
+Mock mode (`ASTRO_MOCK=1`, the default) serves realistic sample data so the demo works with zero keys. Every mock result carries all three labels:
 
 ```json
 {
   "ok": true,
   "source": "mock",
   "mock": true,
-  "note": "MOCK DATA: realistic sample numbers, not your account. Set CREATOR_MCP_MOCK=0 and credentials for real data.",
+  "note": "MOCK DATA: realistic sample numbers, not your account. Set ASTRO_MOCK=0 and credentials for real data.",
   "generated_at": "…",
   "data": { "…": "…" }
 }
 ```
 
-With `CREATOR_MCP_MOCK=0`, a connector with missing credentials returns a `MISSING_CREDENTIAL` error at call time. It **never** falls back to sample data silently.
+With `ASTRO_MOCK=0`, a connector with missing credentials returns a `MISSING_CREDENTIAL` error at call time. It **never** falls back to sample data silently.
 
 ## 6. Commenter privacy
 
@@ -60,7 +60,7 @@ With `CREATOR_MCP_MOCK=0`, a connector with missing credentials returns a `MISSI
 
 ## 7. Caching
 
-- Read calls are cached **in memory** for 60 seconds by default (`CREATOR_MCP_CACHE_TTL_MS`).
+- Read calls are cached **in memory** for 60 seconds by default (`ASTRO_CACHE_TTL_MS`).
 - The cache lives in the server process and disappears when it stops. Nothing is written to disk.
 
 ## 8. Rate limiting and failure handling
@@ -82,16 +82,16 @@ Restrict the YouTube API key in Google Cloud Console (API restriction to YouTube
 
 ## 10. HTTP mode and remote access
 
-`npm run start:http` serves Streamable HTTP on `127.0.0.1` only (port `CREATOR_MCP_HTTP_PORT`, default 8787). It never binds a public interface.
+`npm run start:http` serves Streamable HTTP on `127.0.0.1` only (port `ASTRO_HTTP_PORT`, default 8787). It never binds a public interface.
 
 - **Tailscale is the only supported way in.** `tailscale serve` for your own devices (private tailnet), `tailscale funnel` for cloud apps (Claude Duet, claude.ai, ChatGPT). Don't port-forward or use other tunnels. See [SETUP.md](SETUP.md) and [DOT.md](DOT.md).
-- **Token required for real data.** With `CREATOR_MCP_HTTP_TOKEN` set, every MCP request must carry it, as `Authorization: Bearer <token>` or as the `/mcp/<token>` URL that cloud connectors use. The token is compared in constant time, must be at least 24 characters, and is never logged. A wrong token in the URL looks like an unknown page (404). HTTP mode with `CREATOR_MCP_MOCK=0` refuses to start without a token.
+- **Token required for real data.** With `ASTRO_HTTP_TOKEN` set, every MCP request must carry it, as `Authorization: Bearer <token>` or as the `/mcp/<token>` URL that cloud connectors use. The token is compared in constant time, must be at least 24 characters, and is never logged. A wrong token in the URL looks like an unknown page (404). HTTP mode with `ASTRO_MOCK=0` refuses to start without a token.
 - **Treat a Funnel URL like a password:** it carries the token. To revoke it, generate a new token and restart; the old URL stops working at once.
 - Without a token, HTTP mode serves mock data only, on `127.0.0.1`.
 
 ## 11. Optional LLM caption engine
 
-Off by default. With `CREATOR_MCP_CAPTION_ENGINE=llm`, `draft_caption` sends only the caption request (topic, platform, tone, CTA, keywords) to the Claude API, never analytics, comments or account data. Credentials are resolved by the Anthropic SDK (`ant auth login` or `ANTHROPIC_API_KEY`); the server never reads, logs or returns them, and API error bodies are not passed through to tool output. The request fields are wrapped as data in the prompt, and the reply is schema-checked and validated before use; anything off-spec falls back to templates.
+Off by default. With `ASTRO_CAPTION_ENGINE=llm`, `draft_caption` sends only the caption request (topic, platform, tone, CTA, keywords) to the Claude API, never analytics, comments or account data. Credentials are resolved by the Anthropic SDK (`ant auth login` or `ANTHROPIC_API_KEY`); the server never reads, logs or returns them, and API error bodies are not passed through to tool output. The request fields are wrapped as data in the prompt, and the reply is schema-checked and validated before use; anything off-spec falls back to templates.
 
 ## Reporting a vulnerability
 

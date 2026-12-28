@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { loadDotEnv } from "../src/lib/dotenv.js";
 
 function envFile(text: string): string {
-  const dir = mkdtempSync(join(tmpdir(), "creator-mcp-env-"));
+  const dir = mkdtempSync(join(tmpdir(), "astro-env-"));
   const p = join(dir, ".env");
   writeFileSync(p, text);
   return p;
@@ -14,14 +14,14 @@ function envFile(text: string): string {
 describe("loadDotEnv", () => {
   it("lets a later line fill a blank value copied from .env.example", () => {
     const env: NodeJS.ProcessEnv = {};
-    loadDotEnv(envFile("CREATOR_MCP_HTTP_TOKEN=\nCREATOR_MCP_HTTP_TOKEN=abc123\n"), env);
-    expect(env.CREATOR_MCP_HTTP_TOKEN).toBe("abc123");
+    loadDotEnv(envFile("ASTRO_HTTP_TOKEN=\nASTRO_HTTP_TOKEN=abc123\n"), env);
+    expect(env.ASTRO_HTTP_TOKEN).toBe("abc123");
   });
 
   it("never overrides a variable that is already set", () => {
-    const env: NodeJS.ProcessEnv = { CREATOR_MCP_MOCK: "1" };
-    loadDotEnv(envFile("CREATOR_MCP_MOCK=0\n"), env);
-    expect(env.CREATOR_MCP_MOCK).toBe("1");
+    const env: NodeJS.ProcessEnv = { ASTRO_MOCK: "1" };
+    loadDotEnv(envFile("ASTRO_MOCK=0\n"), env);
+    expect(env.ASTRO_MOCK).toBe("1");
   });
 
   it("handles quotes, export and comments", () => {

@@ -8,7 +8,7 @@ export interface ToolContext {
   connectors: ConnectorRegistry;
   config: Config;
   now?: () => Date; // injectable clock for tests
-  /** Optional LLM caption engine; when absent and CREATOR_MCP_CAPTION_ENGINE=llm, a Claude client is created lazily. */
+  /** Optional LLM caption engine; when absent and ASTRO_CAPTION_ENGINE=llm, a Claude client is created lazily. */
   captionLlm?: CaptionLlm;
 }
 

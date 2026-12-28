@@ -16,7 +16,7 @@ jobs:
       matrix:
         node: [22, 24]
     env:
-      CREATOR_MCP_MOCK: "1" # CI never needs API keys
+      ASTRO_MOCK: "1" # CI never needs API keys
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -31,26 +31,3 @@ jobs:
       - run: npm test
       - name: Demo (mock mode, must exit 0)
         run: npm run demo
-
-  mac-app:
-    # Builds Creator MCP.app on a real Mac and keeps the zip as a downloadable artifact.
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - name: Build the Mac app (Apple silicon)
-        run: ARCH=arm64 ./mac/build.sh
-      - name: Smoke test the bundled MCP server
-        run: |
-          RES="dist-mac/Creator MCP.app/Contents/Resources"
-          (printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}' '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'; sleep 3) \
-            | CREATOR_MCP_MOCK=1 "$RES/bin/node" "$RES/server/dist/src/index.js" 2>/dev/null | grep -q draft_caption
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Creator-MCP-mac-arm64
-          path: dist-mac/Creator-MCP-mac-arm64.zip
-          retention-days: 14

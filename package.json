@@ -1,5 +1,5 @@
 {
-  "name": "creator-mcp",
+  "name": "astro-creator",
   "version": "0.1.0",
   "description": "One MCP server for a creator's whole workflow: Instagram, YouTube, GitHub and Google Calendar for Claude and ChatGPT.",
   "main": "dist/src/index.js",
@@ -46,7 +46,7 @@
     "vitest": "^5.1.2"
   },
   "bin": {
-    "creator-mcp": "dist/src/index.js"
+    "astro-mcp": "dist/src/index.js"
   },
   "engines": {
     "node": ">=22.12"

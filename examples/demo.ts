@@ -1,5 +1,5 @@
 /**
- * Creator MCP: 60-second demo. Runs all 5 tools in MOCK mode, no API keys needed.
+ * Astro: 60-second demo. Runs all 5 tools in MOCK mode, no API keys needed.
  *   npm run demo
  * Respects NO_COLOR and non-TTY output (plain text when piped). No dependencies.
  */
@@ -15,8 +15,8 @@ import type {
 } from "../src/types.js";
 
 // Force labelled sample data and keep stderr quiet before any src module loads.
-process.env.CREATOR_MCP_MOCK = "1";
-process.env.CREATOR_MCP_LOG_LEVEL ??= "warn";
+process.env.ASTRO_MOCK = "1";
+process.env.ASTRO_LOG_LEVEL ??= "warn";
 
 const { loadConfig } = await import("../src/lib/config.js");
 const { createConnectors } = await import("../src/connectors/index.js");

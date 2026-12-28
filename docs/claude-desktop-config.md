@@ -1,4 +1,4 @@
-# Connect Creator MCP to Claude Desktop
+# Connect Astro to Claude Desktop
 
 > The full setup guide for every client (Claude Desktop, Claude Code, Codex, Cursor, Claude Duet, claude.ai, ChatGPT) is [SETUP.md](SETUP.md). This page is the detailed Claude Desktop reference.
 
@@ -44,16 +44,16 @@ Open (create it if it doesn't exist):
 
 You can also get there from Claude Desktop: **Settings → Developer → Edit Config**.
 
-Add `creator-mcp` under `mcpServers`. If the file already has other servers, add it next to them; don't replace the whole file.
+Add `astro` under `mcpServers`. If the file already has other servers, add it next to them; don't replace the whole file.
 
 ```json
 {
   "mcpServers": {
-    "creator-mcp": {
+    "astro": {
       "command": "node",
       "args": ["/ABSOLUTE/PATH/TO/creator-mcp/dist/src/index.js"],
       "env": {
-        "CREATOR_MCP_MOCK": "1"
+        "ASTRO_MOCK": "1"
       }
     }
   }
@@ -68,7 +68,7 @@ Switch mock off and pass only the credentials you have. Claude Desktop does not 
 
 ```json
 "env": {
-  "CREATOR_MCP_MOCK": "0",
+  "ASTRO_MOCK": "0",
   "YOUTUBE_API_KEY": "…",
   "YOUTUBE_CHANNEL_ID": "UC…",
   "GITHUB_TOKEN": "…",
@@ -84,9 +84,9 @@ Fully quit (macOS: **Cmd+Q**, Windows: quit from the system tray), then reopen. 
 
 ## 5. Verify
 
-- Open the tools / connectors menu in the message box. You should see **creator-mcp** with five tools: `get_post_analytics`, `best_time_to_post`, `summarize_comments`, `track_deadlines`, `draft_caption`.
-- Ask Claude: **"What tools does creator-mcp have?"**
-- Then try: **"Use creator-mcp: why did my last reel flop, and when should I post the next one?"**
+- Open the tools / connectors menu in the message box. You should see **astro** with five tools: `get_post_analytics`, `best_time_to_post`, `summarize_comments`, `track_deadlines`, `draft_caption`.
+- Ask Claude: **"What tools does astro have?"**
+- Then try: **"Use astro: why did my last reel flop, and when should I post the next one?"**
 
 In mock mode, answers should mention that the data is sample data (every result carries `mock: true` and a note).
 
@@ -95,7 +95,7 @@ In mock mode, answers should mention that the data is sample data (every result 
 **The server doesn't appear / shows as failed**
 
 - Check the logs:
-  - macOS: `~/Library/Logs/Claude/mcp*.log` (e.g. `tail -n 50 ~/Library/Logs/Claude/mcp-server-creator-mcp.log`)
+  - macOS: `~/Library/Logs/Claude/mcp*.log` (e.g. `tail -n 50 ~/Library/Logs/Claude/mcp-server-astro.log`)
   - Windows: `%APPDATA%\Claude\logs\mcp*.log`
 - Make sure the JSON is valid (no trailing commas). `node -e "JSON.parse(require('fs').readFileSync(process.argv[1]))" "<path to config>"` will tell you.
 - Confirm `dist/src/index.js` exists at the exact path in `args` (run `npm run build` again).
@@ -113,7 +113,7 @@ Put that full path in `"command"` instead of `"node"`.
 
 **Server starts, then disconnects with JSON/parse errors**
 
-In stdio mode, stdout is the protocol channel. Anything printed to stdout (a stray `console.log`) corrupts it. Creator MCP logs to stderr only; if you've added code, use the logger in `src/lib/logger.ts`, not `console.log`.
+In stdio mode, stdout is the protocol channel. Anything printed to stdout (a stray `console.log`) corrupts it. Astro logs to stderr only; if you've added code, use the logger in `src/lib/logger.ts`, not `console.log`.
 
 **Run the server by hand**
 
@@ -121,7 +121,7 @@ In stdio mode, stdout is the protocol channel. Anything printed to stdout (a str
 node dist/src/index.js
 ```
 
-It should start and wait silently for input on stdin (any log lines go to stderr). Press Ctrl+C to stop. For more detail set `CREATOR_MCP_LOG_LEVEL=debug`.
+It should start and wait silently for input on stdin (any log lines go to stderr). Press Ctrl+C to stop. For more detail set `ASTRO_LOG_LEVEL=debug`.
 
 You can also inspect it with the official MCP Inspector:
 

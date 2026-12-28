@@ -24,7 +24,7 @@ const ISO_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/;
 const URGENCIES = ["overdue", "today", "this_week", "later"];
 
 function mockCtx(): ToolContext {
-  const config = loadConfig({ CREATOR_MCP_MOCK: "1" });
+  const config = loadConfig({ ASTRO_MOCK: "1" });
   return { config, connectors: createConnectors(config) };
 }
 
@@ -253,7 +253,7 @@ describe("real mode without credentials: honest failure, no fake data, no networ
   });
 
   function realCtx(): ToolContext {
-    const config = loadConfig({ CREATOR_MCP_MOCK: "0" });
+    const config = loadConfig({ ASTRO_MOCK: "0" });
     expect(config.mock).toBe(false);
     return { config, connectors: createConnectors(config) };
   }

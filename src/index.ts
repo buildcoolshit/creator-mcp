@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * Creator MCP entry point.
+ * Astro entry point.
  *
  *   node dist/src/index.js            stdio transport (Claude Desktop, most MCP clients)
- *   node dist/src/index.js --http     Streamable HTTP on 127.0.0.1:${CREATOR_MCP_HTTP_PORT:-8787}/mcp
- *                                     (CREATOR_MCP_HTTP_TOKEN: bearer header or /mcp/<token>; required with real data)
+ *   node dist/src/index.js --http     Streamable HTTP on 127.0.0.1:${ASTRO_HTTP_PORT:-8787}/mcp
+ *                                     (ASTRO_HTTP_TOKEN: bearer header or /mcp/<token>; required with real data)
  *
  * stdout belongs to the MCP protocol in stdio mode; all logs go to stderr.
  */
@@ -43,9 +43,9 @@ async function readJsonBody(req: IncomingMessage, maxBytes = 1_000_000): Promise
 }
 
 async function startHttp(config: Config): Promise<() => Promise<void>> {
-  const port = Number(process.env.CREATOR_MCP_HTTP_PORT ?? 8787) || 8787;
+  const port = Number(process.env.ASTRO_HTTP_PORT ?? 8787) || 8787;
   const host = "127.0.0.1"; // never bind publicly: reach it only through Tailscale serve/funnel (docs/SETUP.md, docs/DOT.md)
-  const token = process.env.CREATOR_MCP_HTTP_TOKEN?.trim() || undefined;
+  const token = process.env.ASTRO_HTTP_TOKEN?.trim() || undefined;
   const startupError = httpStartupError({ mock: config.mock, token });
   if (startupError) throw new Error(startupError);
 
@@ -116,7 +116,7 @@ async function startHttp(config: Config): Promise<() => Promise<void>> {
 }
 
 async function main(): Promise<void> {
-  loadDotEnv(process.env.CREATOR_MCP_ENV_FILE || undefined);
+  loadDotEnv(process.env.ASTRO_ENV_FILE || undefined);
   const config = loadConfig();
   setLogLevel(config.logLevel);
 
@@ -127,7 +127,7 @@ async function main(): Promise<void> {
     logger.error("unhandled_rejection", { error: reason instanceof Error ? reason.message : String(reason) });
   });
 
-  const useHttp = process.argv.includes("--http") || (process.env.CREATOR_MCP_TRANSPORT ?? "").toLowerCase() === "http";
+  const useHttp = process.argv.includes("--http") || (process.env.ASTRO_TRANSPORT ?? "").toLowerCase() === "http";
   logger.info("starting", {
     name: SERVER_NAME,
     version: serverVersion(),

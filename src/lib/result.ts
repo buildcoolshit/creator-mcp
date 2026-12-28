@@ -2,7 +2,7 @@ import type { SourceLabel, ToolFailure, ToolResult, ToolSuccess } from "../types
 import { ConnectorError } from "./errors.js";
 
 export const MOCK_NOTE =
-  "MOCK DATA: realistic sample numbers, not your account. Set CREATOR_MCP_MOCK=0 and credentials for real data.";
+  "MOCK DATA: realistic sample numbers, not your account. Set ASTRO_MOCK=0 and credentials for real data.";
 
 export function ok<T>(source: SourceLabel, data: T, mock: boolean): ToolSuccess<T> {
   const r: ToolSuccess<T> = { ok: true, source: mock ? "mock" : source, generated_at: new Date().toISOString(), data };

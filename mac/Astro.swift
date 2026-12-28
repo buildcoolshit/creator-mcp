@@ -1,8 +1,8 @@
-// Creator MCP for macOS: a native window around the Creator MCP app.
+// Astro for macOS: a native window around the Astro app.
 //
 // On launch it starts the bundled Node.js with the bundled server (Contents/Resources/server),
 // on 127.0.0.1 and a free port, waits until it answers, then shows it in a WebKit window.
-// Settings live in ~/Library/Application Support/Creator MCP/.env (created on first launch).
+// Settings live in ~/Library/Application Support/Astro/.env (created on first launch).
 // Quitting the app stops the server.
 
 import AppKit
@@ -14,7 +14,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
     var server: Process?
     var port: UInt16 = 0
     let supportDir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        .appendingPathComponent("Creator MCP", isDirectory: true)
+        .appendingPathComponent("Astro", isDirectory: true)
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         buildMenu()
@@ -44,7 +44,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
             contentRect: NSRect(x: 0, y: 0, width: 1180, height: 820),
             styleMask: [.titled, .closable, .miniaturizable, .resizable],
             backing: .buffered, defer: false)
-        window.title = "Creator MCP"
+        window.title = "Astro"
         window.titlebarAppearsTransparent = true
         window.titleVisibility = .hidden
         window.backgroundColor = NSColor(name: nil) { appearance in
@@ -54,10 +54,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
         }
         window.minSize = NSSize(width: 820, height: 560)
         window.contentView = webView
-        window.setFrameAutosaveName("CreatorMCPMain")
-        if !window.setFrameUsingName("CreatorMCPMain") { window.center() }
+        window.setFrameAutosaveName("AstroMain")
+        if !window.setFrameUsingName("AstroMain") { window.center() }
         window.makeKeyAndOrderFront(nil)
-        showMessage("Starting Creator MCP…")
+        showMessage("Starting Astro…")
     }
 
     func showMessage(_ text: String, detail: String = "") {
@@ -109,7 +109,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
         let node = res.appendingPathComponent("bin/node")
         let main = res.appendingPathComponent("server/dist/src/app/main.js")
         guard FileManager.default.isExecutableFile(atPath: node.path) else {
-            showMessage("Creator MCP is incomplete", detail: "The bundled Node.js is missing. Rebuild the app with mac/build.sh.")
+            showMessage("Astro is incomplete", detail: "The bundled Node.js is missing. Rebuild the app with mac/build.sh.")
             return
         }
         port = freePort()
@@ -118,9 +118,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
         p.arguments = [main.path, "--no-open"]
         p.currentDirectoryURL = supportDir  // .env is read from here
         var env = ProcessInfo.processInfo.environment
-        env["CREATOR_MCP_APP_PORT"] = String(port)
-        env["CREATOR_MCP_ENV_FILE"] = supportDir.appendingPathComponent(".env").path
-        env["CREATOR_MCP_EXIT_WITH_PARENT"] = "1"
+        env["ASTRO_APP_PORT"] = String(port)
+        env["ASTRO_ENV_FILE"] = supportDir.appendingPathComponent(".env").path
+        env["ASTRO_EXIT_WITH_PARENT"] = "1"
         p.environment = env
         p.standardInput = Pipe()  // closes when this app exits, so the server never outlives it
         let log = supportDir.appendingPathComponent("server.log")
@@ -133,7 +133,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
             DispatchQueue.main.async {
                 guard let self, self.server === proc else { return }
                 self.showMessage(
-                    "Creator MCP stopped",
+                    "Astro stopped",
                     detail: "Its server exited (code \(proc.terminationStatus)). See \(log.path), then reopen the app.")
             }
         }
@@ -142,7 +142,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
             server = p
             waitUntilReady(attempt: 0)
         } catch {
-            showMessage("Couldn't start Creator MCP", detail: error.localizedDescription)
+            showMessage("Couldn't start Astro", detail: error.localizedDescription)
         }
     }
 
@@ -156,7 +156,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
                 } else if attempt < 100, self.server?.isRunning == true {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { self.waitUntilReady(attempt: attempt + 1) }
                 } else if self.server?.isRunning == true {
-                    self.showMessage("Creator MCP is taking too long to start", detail: "Quit and reopen the app.")
+                    self.showMessage("Astro is taking too long to start", detail: "Quit and reopen the app.")
                 }
             }
         }.resume()
@@ -213,7 +213,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
         server?.terminationHandler = nil
         server?.terminate()
         server = nil
-        showMessage("Restarting Creator MCP…")
+        showMessage("Restarting Astro…")
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { self.startServer() }
     }
 
@@ -221,14 +221,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, 
         let main = NSMenu()
         let appItem = NSMenuItem()
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "About Creator MCP", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        appMenu.addItem(withTitle: "About Astro", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
         appMenu.addItem(.separator())
         appMenu.addItem(withTitle: "Edit Settings (.env)…", action: #selector(openEnvFile), keyEquivalent: ",")
         appMenu.addItem(withTitle: "Show Settings Folder", action: #selector(openSettingsFolder), keyEquivalent: "")
         appMenu.addItem(withTitle: "Restart Server (apply settings)", action: #selector(restartServer), keyEquivalent: "R")
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "Hide Creator MCP", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
-        appMenu.addItem(withTitle: "Quit Creator MCP", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: "Hide Astro", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
+        appMenu.addItem(withTitle: "Quit Astro", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         appItem.submenu = appMenu
         main.addItem(appItem)
 

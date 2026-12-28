@@ -10,7 +10,7 @@ let base: string;
 let port: number;
 
 beforeAll(async () => {
-  const config = loadConfig({ CREATOR_MCP_MOCK: "1", GITHUB_TOKEN: SECRET, GITHUB_USERNAME: "someone" });
+  const config = loadConfig({ ASTRO_MOCK: "1", GITHUB_TOKEN: SECRET, GITHUB_USERNAME: "someone" });
   server = createServer();
   await new Promise<void>((r) => server.listen(0, "127.0.0.1", () => r()));
   port = (server.address() as AddressInfo).port;
@@ -20,12 +20,12 @@ beforeAll(async () => {
 });
 afterAll(() => new Promise<void>((r) => server.close(() => r())));
 
-describe("Creator MCP app", () => {
+describe("Astro app", () => {
   it("serves the app shell with a strict content security policy", async () => {
     const res = await fetch(`${base}/`);
     expect(res.status).toBe(200);
     expect(res.headers.get("content-security-policy")).toContain("script-src 'self'");
-    expect(await res.text()).toContain("<title>Creator MCP</title>");
+    expect(await res.text()).toContain("<title>Astro</title>");
   });
 
   it("reports status with booleans only, never credential values", async () => {
@@ -69,7 +69,7 @@ describe("Creator MCP app", () => {
   it("gives setup snippets with this install's path and no secrets", async () => {
     const body = await fetch(`${base}/api/connect`).then((r) => r.json());
     expect(body.claude_desktop).toContain("dist/src/index.js");
-    expect(body.claude_code).toContain("claude mcp add creator-mcp");
+    expect(body.claude_code).toContain("claude mcp add astro");
     expect(JSON.stringify(body)).not.toContain(SECRET);
   });
 
@@ -96,19 +96,19 @@ describe("Creator MCP app", () => {
   });
 
   it("points AI setup at the Mac app's own Node and settings file when bundled", () => {
-    const root = "/Applications/Creator MCP.app/Contents/Resources/server";
-    const prev = process.env.CREATOR_MCP_ENV_FILE;
-    process.env.CREATOR_MCP_ENV_FILE = "/Users/x/Library/Application Support/Creator MCP/.env";
+    const root = "/Applications/Astro.app/Contents/Resources/server";
+    const prev = process.env.ASTRO_ENV_FILE;
+    process.env.ASTRO_ENV_FILE = "/Users/x/Library/Application Support/Astro/.env";
     try {
       const c = connectSnippets(root, 8787);
       expect(c.mac_app).toBe(true);
-      const cfg = JSON.parse(c.claude_desktop).mcpServers["creator-mcp"];
+      const cfg = JSON.parse(c.claude_desktop).mcpServers["astro"];
       expect(cfg.command).toBe(process.execPath);
-      expect(cfg.env.CREATOR_MCP_ENV_FILE).toContain("Application Support/Creator MCP/.env");
+      expect(cfg.env.ASTRO_ENV_FILE).toContain("Application Support/Astro/.env");
       expect(connectSnippets("/Users/x/creator-mcp", 8787).claude_code).toContain("-- node ");
     } finally {
-      if (prev === undefined) delete process.env.CREATOR_MCP_ENV_FILE;
-      else process.env.CREATOR_MCP_ENV_FILE = prev;
+      if (prev === undefined) delete process.env.ASTRO_ENV_FILE;
+      else process.env.ASTRO_ENV_FILE = prev;
     }
   });
 });

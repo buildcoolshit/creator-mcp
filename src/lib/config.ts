@@ -4,13 +4,13 @@
  */
 export interface Config {
   mock: boolean;
-  allowWrites: boolean; // CREATOR_MCP_ALLOW_WRITES, off by default; v1 has no write tools
+  allowWrites: boolean; // ASTRO_ALLOW_WRITES, off by default; v1 has no write tools
   cacheTtlMs: number;
   logLevel: "debug" | "info" | "warn" | "error";
   captionEngine: "template" | "llm";
-  /** Claude model for the optional LLM caption engine (CREATOR_MCP_LLM_MODEL). */
+  /** Claude model for the optional LLM caption engine (ASTRO_LLM_MODEL). */
   llmModel: string;
-  /** Effort for the LLM caption engine (CREATOR_MCP_LLM_EFFORT): captions are short, so "low" by default. */
+  /** Effort for the LLM caption engine (ASTRO_LLM_EFFORT): captions are short, so "low" by default. */
   llmEffort: "low" | "medium" | "high";
   instagram: { accessToken?: string; userId?: string };
   youtube: { apiKey?: string; channelId?: string };
@@ -28,17 +28,17 @@ function str(v: string | undefined): string | undefined {
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
-  const lvl = (env.CREATOR_MCP_LOG_LEVEL ?? "info").toLowerCase();
+  const lvl = (env.ASTRO_LOG_LEVEL ?? "info").toLowerCase();
   return {
     // Mock is ON unless explicitly turned off, so a clean clone always works.
-    mock: flag(env.CREATOR_MCP_MOCK, true),
-    allowWrites: flag(env.CREATOR_MCP_ALLOW_WRITES, false),
-    cacheTtlMs: Number(env.CREATOR_MCP_CACHE_TTL_MS ?? 60_000) || 60_000,
+    mock: flag(env.ASTRO_MOCK, true),
+    allowWrites: flag(env.ASTRO_ALLOW_WRITES, false),
+    cacheTtlMs: Number(env.ASTRO_CACHE_TTL_MS ?? 60_000) || 60_000,
     logLevel: (["debug", "info", "warn", "error"].includes(lvl) ? lvl : "info") as Config["logLevel"],
-    captionEngine: env.CREATOR_MCP_CAPTION_ENGINE === "llm" ? "llm" : "template",
-    llmModel: str(env.CREATOR_MCP_LLM_MODEL) ?? "claude-opus-5-6",
-    llmEffort: (["low", "medium", "high"].includes(env.CREATOR_MCP_LLM_EFFORT ?? "")
-      ? env.CREATOR_MCP_LLM_EFFORT
+    captionEngine: env.ASTRO_CAPTION_ENGINE === "llm" ? "llm" : "template",
+    llmModel: str(env.ASTRO_LLM_MODEL) ?? "claude-opus-5-6",
+    llmEffort: (["low", "medium", "high"].includes(env.ASTRO_LLM_EFFORT ?? "")
+      ? env.ASTRO_LLM_EFFORT
       : "low") as Config["llmEffort"],
     instagram: { accessToken: str(env.INSTAGRAM_ACCESS_TOKEN), userId: str(env.INSTAGRAM_USER_ID) },
     youtube: { apiKey: str(env.YOUTUBE_API_KEY), channelId: str(env.YOUTUBE_CHANNEL_ID) },

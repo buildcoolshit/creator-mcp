@@ -1,5 +1,5 @@
 /**
- * Creator MCP server factory.
+ * Astro server factory.
  *
  * createServer() wires the five read-only tools and the status resource onto an McpServer.
  * It never touches a transport, so the same server works over stdio, Streamable HTTP, or in-memory tests.
@@ -19,8 +19,8 @@ import { tools } from "./tools/index.js";
 import type { ToolContext, ToolDefinition } from "./tools/registry-types.js";
 import type { SourceLabel, ToolResult } from "./types.js";
 
-export const SERVER_NAME = "creator-mcp";
-export const STATUS_URI = "creator-mcp://status";
+export const SERVER_NAME = "astro";
+export const STATUS_URI = "astro://status";
 
 export interface CreateServerOptions {
   config?: Config;
@@ -150,9 +150,9 @@ export function createServer(opts: CreateServerOptions = {}): McpServer {
     {
       capabilities: { tools: {}, resources: {} },
       instructions:
-        "Creator MCP: read-only tools over a creator's Instagram, YouTube, GitHub and Google Calendar. " +
+        "Astro: read-only tools over a creator's Instagram, YouTube, GitHub and Google Calendar. " +
         "Results carry source/mock labels: when mock is true the numbers are sample data, say so to the user. " +
-        "Read creator-mcp://status for the current mode.",
+        "Read astro://status for the current mode.",
     },
   );
 
@@ -179,7 +179,7 @@ export function createServer(opts: CreateServerOptions = {}): McpServer {
     "status",
     STATUS_URI,
     {
-      title: "Creator MCP status",
+      title: "Astro status",
       description:
         "Mode (mock/real), which connectors have credentials configured (booleans only), and the write flag.",
       mimeType: "application/json",

@@ -38,7 +38,7 @@ describe("HTTP auth", () => {
   it("refuses to start real-data HTTP mode without a token, and rejects short tokens", () => {
     expect(httpStartupError({ mock: true, token: undefined })).toBeNull();
     expect(httpStartupError({ mock: false, token: TOKEN })).toBeNull();
-    expect(httpStartupError({ mock: false, token: undefined })).toMatch(/needs CREATOR_MCP_HTTP_TOKEN/);
+    expect(httpStartupError({ mock: false, token: undefined })).toMatch(/needs ASTRO_HTTP_TOKEN/);
     expect(httpStartupError({ mock: true, token: "short" })).toMatch(/too short/);
   });
 });

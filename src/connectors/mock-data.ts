@@ -349,14 +349,14 @@ export function mockGithubDeadlines(now: Date = new Date()): DeadlineItem[] {
   return [
     {
       id: "mock_gh_milestone_01",
-      title: "creator-mcp: v1.0 launch (milestone)",
+      title: "astro: v1.0 launch (milestone)",
       due_at: iso(istAt(now, 9, 12, 0)),
       source: "github",
       url: "https://example.com/mock/github/mock_creator/creator-mcp/milestone/1",
     },
     {
       id: "mock_gh_issue_12",
-      title: "#12 Handle YouTube quota errors gracefully (creator-mcp)",
+      title: "#12 Handle YouTube quota errors gracefully (astro)",
       due_at: iso(istAt(now, -1, 18, 0)),
       source: "github",
       url: "https://example.com/mock/github/mock_creator/creator-mcp/issues/12",

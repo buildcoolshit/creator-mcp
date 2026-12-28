@@ -50,7 +50,7 @@ function fakeLlm(impl: () => Promise<LlmCaptionOutput>): CaptionLlm & { calls: n
 }
 
 async function run(llm: CaptionLlm | undefined, env: Record<string, string> = {}) {
-  const config = loadConfig({ CREATOR_MCP_MOCK: "1", CREATOR_MCP_CAPTION_ENGINE: "llm", ...env });
+  const config = loadConfig({ ASTRO_MOCK: "1", ASTRO_CAPTION_ENGINE: "llm", ...env });
   const input = draftCaptionInput.parse({ topic: TOPIC, platform: "instagram", cta: "save" });
   return draftCaptionTool.handler(input, { connectors: createConnectors(config), config, captionLlm: llm });
 }
@@ -64,7 +64,7 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllGlobals());
 
-describe("draft_caption with CREATOR_MCP_CAPTION_ENGINE=llm", () => {
+describe("draft_caption with ASTRO_CAPTION_ENGINE=llm", () => {
   it("uses the LLM output when it meets the contract, normalising hashtags", async () => {
     const llm = fakeLlm(async () => goodOutput());
     const r = (await run(llm)) as ToolSuccess<CaptionDraftData>;
@@ -122,7 +122,7 @@ describe("draft_caption with CREATOR_MCP_CAPTION_ENGINE=llm", () => {
 
   it("never calls the LLM when the engine is the default template", async () => {
     const llm = fakeLlm(async () => goodOutput());
-    const config = loadConfig({ CREATOR_MCP_MOCK: "1" });
+    const config = loadConfig({ ASTRO_MOCK: "1" });
     const input = draftCaptionInput.parse({ topic: TOPIC, platform: "instagram" });
     const r = (await draftCaptionTool.handler(input, {
       connectors: createConnectors(config),

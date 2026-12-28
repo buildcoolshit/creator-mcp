@@ -40,7 +40,7 @@ describe("MCP server over in-memory transport", () => {
         throw new Error("network disabled in tests");
       }),
     );
-    const config = loadConfig({ CREATOR_MCP_MOCK: "1", CREATOR_MCP_LOG_LEVEL: "warn" });
+    const config = loadConfig({ ASTRO_MOCK: "1", ASTRO_LOG_LEVEL: "warn" });
     const connectors = createConnectors(config);
     // createServer may return McpServer or a wrapper exposing .server; may be sync or async.
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- tolerant of sync/async factory shapes
@@ -50,7 +50,7 @@ describe("MCP server over in-memory transport", () => {
 
     const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
     await connectable.connect(serverTransport);
-    client = new Client({ name: "creator-mcp-test", version: "0.0.0" });
+    client = new Client({ name: "astro-test", version: "0.0.0" });
     await client.connect(clientTransport);
     close = async () => {
       await client.close();

@@ -1,8 +1,8 @@
 # Architecture
 
-![Creator MCP architecture](../assets/architecture.png)
+![Astro architecture](../assets/architecture.png)
 
-Creator MCP is one Node.js process that speaks MCP over stdio (default) or Streamable HTTP. It is split into five layers so each part can be tested on its own and so real and mock data go through exactly the same code.
+Astro is one Node.js process that speaks MCP over stdio (default) or Streamable HTTP. It is split into five layers so each part can be tested on its own and so real and mock data go through exactly the same code.
 
 ```text
 AI client ──MCP──▶ server ──▶ tool handler ──▶ pure logic
@@ -37,9 +37,9 @@ AI client ──MCP──▶ server ──▶ tool handler ──▶ pure logic
 | `src/tools/comment-logic.ts` | `classifySentiment()`, `extractThemes()`, `summarizeComments()`. |
 | `src/tools/deadline-logic.ts` | `classifyUrgency()`, `buildDeadlineRows()`. |
 | `src/tools/caption-logic.ts` | `draftCaptions()`: seeded template engine; `normalizeHashtags()`, `assembleFullCaption()`. |
-| `src/tools/caption-llm.ts` | Optional Claude caption engine (`CREATOR_MCP_CAPTION_ENGINE=llm`) with validation and template fallback. |
+| `src/tools/caption-llm.ts` | Optional Claude caption engine (`ASTRO_CAPTION_ENGINE=llm`) with validation and template fallback. |
 | `src/app/handler.ts`, `src/app/main.ts`, `app/` | The local app (`npm run app`): static UI plus a JSON API on 127.0.0.1 that calls the same tools via `runTool`. Host check and same-origin POSTs only. |
-| `mac/` | The Mac app: `CreatorMCP.swift` (AppKit + WebKit window that starts the bundled Node server on a free 127.0.0.1 port and stops it on quit), `build.sh` (bundles Node + server, compiles, signs ad hoc, zips), `make-icon.swift`, `Info.plist`. |
+| `mac/` | The Mac app: `Astro.swift` (AppKit + WebKit window that starts the bundled Node server on a free 127.0.0.1 port and stops it on quit), `build.sh` (bundles Node + server, compiles, signs ad hoc, zips), `make-icon.swift`, `Info.plist`. |
 | `src/lib/http-auth.ts` | HTTP-mode token check (bearer header or `/mcp/<token>`), startup guard for real data. |
 | `src/lib/dotenv.ts` | Minimal `.env` loader (never overrides set vars; blank values count as unset). |
 | `src/connectors/types.ts` | `SocialConnector`, `DeadlineConnector`, `ConnectorRegistry`. |
@@ -79,7 +79,7 @@ Every tool returns the same shape, as JSON text content.
   "source": "mock",
   "generated_at": "2026-12-28T09:30:00.000Z",
   "mock": true,
-  "note": "MOCK DATA: realistic sample numbers, not your account. Set CREATOR_MCP_MOCK=0 and credentials for real data.",
+  "note": "MOCK DATA: realistic sample numbers, not your account. Set ASTRO_MOCK=0 and credentials for real data.",
   "data": {
     "platform": "instagram",
     "timezone": "Asia/Kolkata",
@@ -116,7 +116,7 @@ Every tool returns the same shape, as JSON text content.
   "source": "youtube",
   "generated_at": "2026-12-28T09:30:00.000Z",
   "error": "youtube: missing credential YOUTUBE_API_KEY, YOUTUBE_CHANNEL_ID (mock mode is off).",
-  "hint": "Set YOUTUBE_API_KEY and YOUTUBE_CHANNEL_ID in your environment or .env, or run with CREATOR_MCP_MOCK=1 to use labelled sample data."
+  "hint": "Set YOUTUBE_API_KEY and YOUTUBE_CHANNEL_ID in your environment or .env, or run with ASTRO_MOCK=1 to use labelled sample data."
 }
 ```
 
@@ -137,7 +137,7 @@ Anything unexpected becomes `"Unexpected error: …"` with a hint to check stder
 ## Caching
 
 - `TtlCache` in `src/lib/cache.ts`, in memory, keyed per connector + method + arguments.
-- Default TTL 60 seconds (`CREATOR_MCP_CACHE_TTL_MS`). No disk, no database.
+- Default TTL 60 seconds (`ASTRO_CACHE_TTL_MS`). No disk, no database.
 - Repeated questions in one conversation ("and on YouTube?", "now show the worst post") don't re-hit APIs or quotas.
 
 ## Determinism
@@ -147,6 +147,6 @@ The parts that produce judgements are pure functions with no network, randomness
 - **Best time:** posts bucketed by weekday + hour in the requested timezone and scored by engagement. Confidence by sample size: fewer than 8 posts → `low`, 8–19 → `medium`, 20 or more → `high`. With fewer than 5 posts it returns defaults (Tue 19:00, Thu 19:00, Sat 11:00) marked `is_default: true`.
 - **Sentiment:** keyword heuristic, labelled in the `method` field, so the AI can say how it was computed.
 - **Deadlines:** urgency (`overdue` / `today` / `this_week` / `later`) computed against an injected `now` in `Asia/Kolkata` by default.
-- **Captions:** templates selected by a hash of the topic string, so the same input gives the same 3 variants. `engine: "template"`. With `CREATOR_MCP_CAPTION_ENGINE=llm`, `src/tools/caption-llm.ts` asks Claude for a structured output, `toCaptionDraft()` validates it against the same contract, and any failure falls back to the template engine with a note (`engine` says which ran). The engine is injectable via `ToolContext.captionLlm`, so tests never hit the network.
+- **Captions:** templates selected by a hash of the topic string, so the same input gives the same 3 variants. `engine: "template"`. With `ASTRO_CAPTION_ENGINE=llm`, `src/tools/caption-llm.ts` asks Claude for a structured output, `toCaptionDraft()` validates it against the same contract, and any failure falls back to the template engine with a note (`engine` says which ran). The engine is injectable via `ToolContext.captionLlm`, so tests never hit the network.
 
 Same input, same output: easy to test, and easy to trust in a live demo.

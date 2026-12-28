@@ -5,7 +5,7 @@ Each data source sits behind a small read-only interface (`src/connectors/types.
 - `SocialConnector` (Instagram, YouTube): `listPosts({ limit, sinceDays })`, `listComments(postId, { limit })`, newest first.
 - `DeadlineConnector` (GitHub, Calendar): `listDeadlines({ withinDays, now })`, items due from 7 days ago up to `withinDays` ahead.
 
-`createConnectors(config)` in `src/connectors/index.ts` returns either all mock connectors (`CREATOR_MCP_MOCK=1`, default) or all real ones (`CREATOR_MCP_MOCK=0`). Read calls are cached in memory for 60s.
+`createConnectors(config)` in `src/connectors/index.ts` returns either all mock connectors (`ASTRO_MOCK=1`, default) or all real ones (`ASTRO_MOCK=0`). Read calls are cached in memory for 60s.
 
 **Shared behaviour of real clients**
 

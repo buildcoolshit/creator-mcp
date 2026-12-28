@@ -1,0 +1,35 @@
+name: Mac app
+
+# Builds Astro.app on a real Mac. Runs when you ask for it (Actions tab -> Mac app -> Run
+# workflow) or when a version tag like v0.2.0 is pushed, so everyday pushes don't wait for a
+# macOS machine.
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  mac-app:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Build the Mac app (Apple silicon)
+        run: ARCH=arm64 ./mac/build.sh
+      - name: Smoke test the bundled MCP server
+        run: |
+          RES="dist-mac/Astro.app/Contents/Resources"
+          (printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}' '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'; sleep 3) \
+            | ASTRO_MOCK=1 "$RES/bin/node" "$RES/server/dist/src/index.js" 2>/dev/null | grep -q draft_caption
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Astro-mac-arm64
+          path: dist-mac/Astro-mac-arm64.zip
+          retention-days: 14

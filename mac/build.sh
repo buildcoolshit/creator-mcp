@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds "Creator MCP.app" (and a zip of it) in dist-mac/.
+# Builds "Astro.app" (and a zip of it) in dist-mac/.
 #
 # The app carries everything it needs: its own Node.js and the built server. People who
 # download it don't need Node, npm or a terminal.
@@ -14,13 +14,13 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/dist-mac"
-APP="$OUT/Creator MCP.app"
+APP="$OUT/Astro.app"
 NODE_BIN="${NODE_BIN:-$(command -v node)}"
 VERSION="$(node -p "require('$ROOT/package.json').version")"
 ARCH="${ARCH:-$(uname -m)}"
 case "$ARCH" in
-  arm64 | x86_64) ARCHS=("$ARCH"); ZIP="Creator-MCP-mac-$ARCH.zip" ;;
-  universal) ARCHS=(arm64 x86_64); ZIP="Creator-MCP-mac-universal.zip" ;;
+  arm64 | x86_64) ARCHS=("$ARCH"); ZIP="Astro-mac-$ARCH.zip" ;;
+  universal) ARCHS=(arm64 x86_64); ZIP="Astro-mac-universal.zip" ;;
   *) echo "ARCH must be arm64, x86_64 or universal" >&2; exit 1 ;;
 esac
 
@@ -60,10 +60,10 @@ find "$SERVER/node_modules" -type f \( -name '*.ts' -o -name '*.mts' -o -name '*
 say "Compiling the Mac app"
 BUILD="$(mktemp -d)"
 for arch in "${ARCHS[@]}"; do
-  swiftc -O -target "$arch-apple-macos13.0" -o "$BUILD/CreatorMCP-$arch" "$ROOT/mac/CreatorMCP.swift" \
+  swiftc -O -target "$arch-apple-macos13.0" -o "$BUILD/Astro-$arch" "$ROOT/mac/Astro.swift" \
     -framework AppKit -framework WebKit
 done
-lipo -create -output "$APP/Contents/MacOS/CreatorMCP" "$BUILD"/CreatorMCP-*
+lipo -create -output "$APP/Contents/MacOS/Astro" "$BUILD"/Astro-*
 
 say "Making the icon"
 swift "$ROOT/mac/make-icon.swift" "$BUILD/AppIcon.iconset"

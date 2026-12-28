@@ -22,7 +22,7 @@ Ready-to-paste prompts for ChatGPT ("Tinku") to produce the visual assets and a 
 **Size:** 1600×640 (or 1920×768; keep the 2.5:1 ratio).
 
 ```text
-Create a clean, professional flat-vector hero banner, 1600x640 pixels, for an open-source developer tool called "Creator MCP" (a Model Context Protocol server that connects a content creator's Instagram, YouTube, GitHub and Google Calendar to AI assistants).
+Create a clean, professional flat-vector hero banner, 1600x640 pixels, for an open-source developer tool called "Astro" (a Model Context Protocol server that connects a content creator's Instagram, YouTube, GitHub and Google Calendar to AI assistants).
 
 Background: solid off-white #F8FAFC.
 Composition: five vertical lanes flowing left to right, connected by thin arrows, echoing a software architecture diagram:
@@ -32,7 +32,7 @@ Composition: five vertical lanes flowing left to right, connected by thin arrows
  4) four amber #D97706 rounded cards with abstract circular letter badges (connectors; do NOT use real Instagram/YouTube/GitHub/Google logos),
  5) a few pink #BE185D cards suggesting charts, a calendar and a caption (output).
 Style: flat vector, rounded corners, soft shadows at most, lots of whitespace, crisp lines, modern developer-tool aesthetic.
-Text: none, OR only the words "Creator MCP" in a bold geometric sans-serif in ink navy at the left. No other words, no numbers, no fake metrics, no UI gibberish text.
+Text: none, OR only the words "Astro" in a bold geometric sans-serif in ink navy at the left. No other words, no numbers, no fake metrics, no UI gibberish text.
 No people, no photos, no 3D, no clutter.
 ```
 
@@ -46,10 +46,10 @@ No people, no photos, no 3D, no clutter.
 **Size:** 1280×640 (GitHub's recommended social preview size). **Safe area:** keep the title and key visuals inside the centre **1080×540**; edges may be cropped in link previews.
 
 ```text
-Create a 1280x640 flat-vector social preview image for an open-source project called "Creator MCP".
+Create a 1280x640 flat-vector social preview image for an open-source project called "Astro".
 
 Background: off-white #F8FAFC with a very subtle grid or dot pattern.
-Centre-left: big, highly legible title "Creator MCP" in a bold geometric sans-serif, ink navy #111827.
+Centre-left: big, highly legible title "Astro" in a bold geometric sans-serif, ink navy #111827.
 Under it, a smaller subtitle in slate grey: "Your AI's backstage pass to Instagram, YouTube, GitHub & Calendar".
 Centre-right: a dark ink-navy #111827 terminal window card with rounded corners and three small window dots, showing 4-5 short abstract lines in sky #0284C7, emerald #059669, amber #D97706 and pink #BE185D (bars or very short code-like tokens, not real readable output, no numbers).
 Small accents: four abstract circular letter badges (no real brand logos) connected to the terminal by thin lines.
@@ -68,12 +68,12 @@ Clean, high contrast, readable at small thumbnail size.
 **Size:** 1024×1024, **transparent background**, must still read at 32×32.
 
 ```text
-Design a simple, flat logo mark for "Creator MCP", 1024x1024, transparent background.
+Design a simple, flat logo mark for "Astro", 1024x1024, transparent background.
 Concept: a single bold glyph combining a rounded square "hub" in ink navy #111827 with four short connector lines ending in small dots coloured sky #0284C7, emerald #059669, amber #D97706 and pink #BE185D (one hub, four connected sources).
 Thick strokes, geometric, no gradients, no text, no letters, no fine detail. It must stay recognisable at 32x32 pixels as a favicon. Centre the mark with comfortable padding.
 ```
 
-**README reference (optional):** small logo next to the title, e.g. `<img src="assets/logo.png" width="72" alt="Creator MCP logo">` above `<h1>`. Only add after the file exists.
+**README reference (optional):** small logo next to the title, e.g. `<img src="assets/logo.png" width="72" alt="Astro logo">` above `<h1>`. Only add after the file exists.
 **Fallback:** title text only (current README).
 
 ---

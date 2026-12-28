@@ -5,10 +5,10 @@
   no automatic fallback: only point at hero.png after the file is in the repo.
 -->
 <p align="center">
-  <img src="assets/architecture.png" alt="Creator MCP: AI clients talk to one MCP server, which runs five read-only tools over Instagram, YouTube, GitHub and Google Calendar connectors" width="100%">
+  <img src="assets/architecture.png" alt="Astro: AI clients talk to one MCP server, which runs five read-only tools over Instagram, YouTube, GitHub and Google Calendar connectors" width="100%">
 </p>
 
-<h1 align="center">Creator MCP</h1>
+<h1 align="center">Astro</h1>
 
 <p align="center"><strong>One MCP server for a creator's whole workflow.</strong></p>
 
@@ -24,7 +24,7 @@
 
 ## What is this?
 
-Creator MCP is a [Model Context Protocol](https://modelcontextprotocol.io) server that gives AI clients such as Claude Desktop read-only access to a creator's Instagram, YouTube, GitHub and Google Calendar.
+Astro is a [Model Context Protocol](https://modelcontextprotocol.io) server that gives AI clients such as Claude Desktop read-only access to a creator's Instagram, YouTube, GitHub and Google Calendar.
 It exposes five focused tools (analytics, best posting time, comment themes, deadlines and caption drafts) that return structured, clearly sourced JSON.
 It runs with zero API keys in mock mode, and every mock result is labelled as mock.
 
@@ -37,7 +37,7 @@ So you can ask, in plain English:
 ## Architecture
 
 <p align="center">
-  <img src="assets/architecture.png" alt="Creator MCP architecture diagram" width="100%">
+  <img src="assets/architecture.png" alt="Astro architecture diagram" width="100%">
 </p>
 
 | Layer | What it does |
@@ -68,7 +68,7 @@ All five tools are read-only. None of them posts, edits or deletes anything.
 | `best_time_to_post` | Buckets past posts by weekday and hour in your timezone (default `Asia/Kolkata`), ranks the top 3 slots with score, sample size and reasoning, plus a confidence level. Falls back to labelled defaults when there is too little data. | *"When should I post my next reel?"* |
 | `summarize_comments` | Sentiment split (deterministic keyword heuristic, labelled as such), recurring themes, up to 3 representative comments and suggested reply angles for a post. | *"What are people saying on my latest video?"* |
 | `track_deadlines` | Upcoming deadlines from Google Calendar and GitHub, sorted by due date with days left and urgency (`overdue` / `today` / `this_week` / `later`). | *"What's due in the next two weeks? Remind me before the hackathon deadline."* |
-| `draft_caption` | Exactly 3 caption variants: hook, body, comment question, 5 to 8 hashtags, a seed comment and a ready-to-paste full caption. Template engine by default, no key needed; optional Claude-written captions with `CREATOR_MCP_CAPTION_ENGINE=llm`. | *"Draft a Hinglish caption for my reel on building an MCP server, CTA: save."* |
+| `draft_caption` | Exactly 3 caption variants: hook, body, comment question, 5 to 8 hashtags, a seed comment and a ready-to-paste full caption. Template engine by default, no key needed; optional Claude-written captions with `ASTRO_CAPTION_ENGINE=llm`. | *"Draft a Hinglish caption for my reel on building an MCP server, CTA: save."* |
 
 Full input/output reference: [docs/architecture.md](docs/architecture.md#tools-and-inputs).
 
@@ -82,19 +82,19 @@ Full input/output reference: [docs/architecture.md](docs/architecture.md#tools-a
    npm install
    npm run build
    npm run demo      # all 5 tools against labelled mock data
-   npm run app       # opens the Creator MCP app in your browser
+   npm run app       # opens the Astro app in your browser
    ```
 
 2. **Connect your AI.** Claude Desktop, Claude Code, Codex and Cursor run it on your own computer. Claude Duet, Claude on claude.ai and ChatGPT reach it through Tailscale, with a secret token. Every client has its own short section in the **[setup guide](docs/SETUP.md)**.
-3. **Ask your first question**, still on sample data: *"Use creator-mcp: why did my last reel flop, and when should I post the next one?"* When that works, switch on real data one connector at a time ([Real connectors](#real-connectors)).
+3. **Ask your first question**, still on sample data: *"Use astro: why did my last reel flop, and when should I post the next one?"* When that works, switch on real data one connector at a time ([Real connectors](#real-connectors)).
 
 **Paste this into your AI to begin:**
 
 ```text
-Help me set up Creator MCP (https://github.com/buildcoolshit/creator-mcp) on this computer.
+Help me set up Astro (https://github.com/buildcoolshit/creator-mcp) on this computer.
 Follow docs/SETUP.md step by step: check Node.js is 22.12 or newer, clone, npm install,
 npm run build, npm run demo. Then connect it to you (the AI I am talking to) using the
-section of docs/SETUP.md for this client. Stay in mock mode (CREATOR_MCP_MOCK=1) until the
+section of docs/SETUP.md for this client. Stay in mock mode (ASTRO_MOCK=1) until the
 demo works. Never ask me to paste API keys or tokens into this chat: I will put them in
 .env myself. When connected, call best_time_to_post and tell me the source it reports.
 ```
@@ -112,10 +112,10 @@ It runs the same read-only tools your AI uses, so both always show the same numb
 
 ### Mac app
 
-The same app also comes as a normal Mac app, **Creator MCP.app**. It carries its own copy of Node.js, so the person using it needs no Node, npm or terminal.
+The same app also comes as a normal Mac app, **Astro.app**. It carries its own copy of Node.js, so the person using it needs no Node, npm or terminal.
 
-- **Build it:** `./mac/build.sh` (needs Xcode command line tools and the official Node.js from nodejs.org). It writes `dist-mac/Creator MCP.app` and a zip. Set `ARCH=x86_64` for Intel Macs or `ARCH=universal` for both.
-- **Settings** live in `~/Library/Application Support/Creator MCP/.env`. Open it from the menu bar: **Creator MCP → Edit Settings (.env)…**, then **Restart Server**.
+- **Build it:** `./mac/build.sh` (needs Xcode command line tools and the official Node.js from nodejs.org). It writes `dist-mac/Astro.app` and a zip. Set `ARCH=x86_64` for Intel Macs or `ARCH=universal` for both.
+- **Settings** live in `~/Library/Application Support/Astro/.env`. Open it from the menu bar: **Astro → Edit Settings (.env)…**, then **Restart Server**.
 - **Your AIs** pages inside the app give setup that points at the app's own Node, so Claude Desktop, Claude Code, Codex and Cursor work without installing anything else. Keep the app in `/Applications` so those paths stay valid.
 - **First open:** the app isn't notarized by Apple yet, so macOS warns the first time. Open **System Settings → Privacy & Security** and click **Open Anyway**.
 
@@ -129,7 +129,7 @@ The same app also comes as a normal Mac app, **Creator MCP.app**. It carries its
 
 ## Real connectors
 
-Set `CREATOR_MCP_MOCK=0` and fill in only the connectors you use (copy `.env.example` to `.env`). A connector with missing credentials returns a clear `MISSING_CREDENTIAL` error naming the env vars; it never silently serves fake data.
+Set `ASTRO_MOCK=0` and fill in only the connectors you use (copy `.env.example` to `.env`). A connector with missing credentials returns a clear `MISSING_CREDENTIAL` error naming the env vars; it never silently serves fake data.
 
 | Connector | Env vars | Where to get it | What it unlocks | Needs app review? |
 |---|---|---|---|---|
@@ -146,17 +146,17 @@ Per-connector endpoints, scopes and limits: [docs/connectors.md](docs/connectors
 
 ```bash
 ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
-export CREATOR_MCP_CAPTION_ENGINE=llm
+export ASTRO_CAPTION_ENGINE=llm
 ```
 
-- **Model:** `claude-opus-5-6` by default (override with `CREATOR_MCP_LLM_MODEL`), effort `low` (`CREATOR_MCP_LLM_EFFORT`). Opus 5.6 needs 30-day data retention; organizations on zero data retention should set `CREATOR_MCP_LLM_MODEL=claude-opus-5-5`.
+- **Model:** `claude-opus-5-6` by default (override with `ASTRO_LLM_MODEL`), effort `low` (`ASTRO_LLM_EFFORT`). Opus 5.6 needs 30-day data retention; organizations on zero data retention should set `ASTRO_LLM_MODEL=claude-opus-5-5`.
 - **What is sent:** only the caption request (topic, platform, tone, CTA, keywords). No analytics, comments or account data.
 - **Safety net:** the reply is a schema-checked structured output, validated again by the server (exactly 3 styles, no hook that opens with the topic, 5–8 clean hashtags). Server-side refusal fallback is enabled on supported models. On any error (no credentials, rate limit, off-spec output) the tool returns the template drafts with a note saying why. `engine` in the result tells you which ran.
 - **Cost:** each call is a billed Claude API request. The template engine stays free.
 
 ## Security & permissions
 
-- **Read-only by default.** v1 ships no write tools; nothing is posted, edited or deleted. `CREATOR_MCP_ALLOW_WRITES` is reserved for the future and does nothing today.
+- **Read-only by default.** v1 ships no write tools; nothing is posted, edited or deleted. `ASTRO_ALLOW_WRITES` is reserved for the future and does nothing today.
 - **Official APIs only.** No scraping, no unofficial Instagram automation, no password handling.
 - **Secrets via environment only.** `.env` is gitignored, tokens are never logged (the logger redacts secrets and writes to stderr only, keeping the stdio protocol clean).
 - **Mock data is always labelled:** `source: "mock"`, `mock: true` and a `note` on every mock result.
@@ -215,7 +215,7 @@ Real output of `npm run demo` (mock mode, captured 28 Dec 2026; dates are relati
    OVERDUE   Sun 27 Dec 18:00  1d ago  GH  #12 Handle YouTube quota errors …
    THIS WEEK Tue 29 Dec 19:00   in 1d  CAL Posting slot: reel "MCP demo in …
    THIS WEEK Thu 31 Dec 23:59   in 3d  CAL Mock Hackathon 2026: final proje…
-   later     Wed 06 Jan 12:00   in 8d  GH  creator-mcp: v1.0 launch (milest…
+   later     Wed 06 Jan 12:00   in 8d  GH  astro: v1.0 launch (milest…
    later     Sun 17 Jan 18:00  in 20d  CAL Creator meetup talk: slides due
 
  5  draft_caption  "5 AI tools that save creators 10 hours a week" · instagram · cta: save
@@ -251,7 +251,7 @@ Real output of `npm run demo` (mock mode, captured 28 Dec 2026; dates are relati
 
 ## Roadmap
 
-- **Write actions behind permissions:** opt-in via `CREATOR_MCP_ALLOW_WRITES=1` *and* a per-tool confirmation step (e.g. schedule a post, reply to a comment).
+- **Write actions behind permissions:** opt-in via `ASTRO_ALLOW_WRITES=1` *and* a per-tool confirmation step (e.g. schedule a post, reply to a comment).
 - **More connectors:** X and LinkedIn.
 - **Hosted HTTP mode with OAuth**, so remote clients such as ChatGPT connectors can use it over public HTTPS.
 - **Analytics history store**, to track trends beyond what the platform APIs return per call.
@@ -285,4 +285,4 @@ Issues and PRs are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, ho
 
 ## License
 
-[MIT](LICENSE) © 2026 Creator MCP contributors
+[MIT](LICENSE) © 2026 Astro contributors

@@ -1,5 +1,5 @@
 /**
- * Shared contract for Creator MCP.
+ * Shared contract for Astro.
  * Every lane (server, tools, connectors, tests, docs) builds against these types.
  * Do not rename fields: tool names, inputs and output shapes are fixed by the spec.
  */

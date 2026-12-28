@@ -4,7 +4,7 @@ import { loadConfig } from "../src/lib/config.js";
 import type { DeadlineItem } from "../src/types.js";
 
 function mockRegistry() {
-  return createConnectors(loadConfig({ CREATOR_MCP_MOCK: "1" }));
+  return createConnectors(loadConfig({ ASTRO_MOCK: "1" }));
 }
 
 describe("mock connectors", () => {
@@ -20,9 +20,9 @@ describe("mock connectors", () => {
     vi.unstubAllGlobals();
   });
 
-  it("mock is the default when CREATOR_MCP_MOCK is unset", () => {
+  it("mock is the default when ASTRO_MOCK is unset", () => {
     expect(loadConfig({}).mock).toBe(true);
-    expect(loadConfig({ CREATOR_MCP_MOCK: "0" }).mock).toBe(false);
+    expect(loadConfig({ ASTRO_MOCK: "0" }).mock).toBe(false);
   });
 
   it("registry and every connector are labelled mock", () => {

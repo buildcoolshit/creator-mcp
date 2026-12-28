@@ -1,5 +1,5 @@
 /**
- * The Creator MCP desktop app (npm run app): a local web UI plus a small JSON API.
+ * The Astro desktop app (npm run app): a local web UI plus a small JSON API.
  *
  * It runs the exact same five read-only tools as the MCP server (via runTool), so the app and your AI
  * always see the same numbers. It only ever listens on 127.0.0.1, checks the Host header (blocks DNS
@@ -105,7 +105,7 @@ export async function buildHeatmap(
   return { cells, posts: posts.length };
 }
 
-/** True when running from inside the Mac app bundle (Creator MCP.app/Contents/Resources/server). */
+/** True when running from inside the Mac app bundle (Astro.app/Contents/Resources/server). */
 export function inMacApp(root: string): boolean {
   return root.includes(".app/Contents/Resources/");
 }
@@ -118,16 +118,14 @@ export function connectSnippets(root: string, httpPort: number) {
   const entry = join(root, "dist", "src", "index.js");
   const mac = inMacApp(root);
   const command = mac ? process.execPath : "node";
-  const env: Record<string, string> = mac
-    ? { CREATOR_MCP_ENV_FILE: process.env.CREATOR_MCP_ENV_FILE ?? "" }
-    : { CREATOR_MCP_MOCK: "1" };
+  const env: Record<string, string> = mac ? { ASTRO_ENV_FILE: process.env.ASTRO_ENV_FILE ?? "" } : { ASTRO_MOCK: "1" };
   const envFlags = Object.entries(env)
     .map(([k, v]) => `-e ${k}=${JSON.stringify(v)}`)
     .join(" ");
   const tomlEnv = Object.entries(env)
     .map(([k, v]) => `${k} = ${JSON.stringify(v)}`)
     .join(", ");
-  const serverJson = JSON.stringify({ mcpServers: { "creator-mcp": { command, args: [entry], env } } }, null, 2);
+  const serverJson = JSON.stringify({ mcpServers: { astro: { command, args: [entry], env } } }, null, 2);
   return {
     entry,
     mac_app: mac,
@@ -137,17 +135,17 @@ export function connectSnippets(root: string, httpPort: number) {
       process.platform === "win32"
         ? "%APPDATA%\\Claude\\claude_desktop_config.json"
         : "~/Library/Application Support/Claude/claude_desktop_config.json",
-    claude_code: `claude mcp add creator-mcp --scope user ${envFlags} -- ${mac ? JSON.stringify(command) : "node"} ${JSON.stringify(entry)}`,
-    codex: `[mcp_servers.creator-mcp]\ncommand = ${JSON.stringify(command)}\nargs = [${JSON.stringify(entry)}]\nenv = { ${tomlEnv} }`,
+    claude_code: `claude mcp add astro --scope user ${envFlags} -- ${mac ? JSON.stringify(command) : "node"} ${JSON.stringify(entry)}`,
+    codex: `[mcp_servers.astro]\ncommand = ${JSON.stringify(command)}\nargs = [${JSON.stringify(entry)}]\nenv = { ${tomlEnv} }`,
     cursor: serverJson,
     hosted: {
       start: mac
-        ? `CREATOR_MCP_ENV_FILE=${JSON.stringify(env.CREATOR_MCP_ENV_FILE)} ${JSON.stringify(command)} ${JSON.stringify(entry)} --http`
+        ? `ASTRO_ENV_FILE=${JSON.stringify(env.ASTRO_ENV_FILE)} ${JSON.stringify(command)} ${JSON.stringify(entry)} --http`
         : "npm run start:http",
-      env_file: mac ? env.CREATOR_MCP_ENV_FILE : ".env",
+      env_file: mac ? env.ASTRO_ENV_FILE : ".env",
       funnel: `tailscale funnel --bg ${httpPort}`,
-      url_template: "https://<machine>.<tailnet>.ts.net/mcp/<your CREATOR_MCP_HTTP_TOKEN>",
-      token_configured: Boolean(process.env.CREATOR_MCP_HTTP_TOKEN?.trim()),
+      url_template: "https://<machine>.<tailnet>.ts.net/mcp/<your ASTRO_HTTP_TOKEN>",
+      token_configured: Boolean(process.env.ASTRO_HTTP_TOKEN?.trim()),
     },
   };
 }
@@ -160,7 +158,7 @@ export function createAppHandler(opts: AppOptions) {
   const root = packageRoot();
   const staticDir = opts.staticDir ?? join(root, "app");
   const byName = new Map((tools as ToolDefinition[]).map((t) => [t.name, t]));
-  const httpPort = Number(process.env.CREATOR_MCP_HTTP_PORT ?? 8787) || 8787;
+  const httpPort = Number(process.env.ASTRO_HTTP_PORT ?? 8787) || 8787;
 
   return async (req: IncomingMessage, res: ServerResponse): Promise<void> => {
     if (!isAllowedRequest(req, port)) return sendJson(res, 403, { error: "Forbidden." });
@@ -172,7 +170,7 @@ export function createAppHandler(opts: AppOptions) {
           ...statusSnapshot(config),
           now: (opts.now?.() ?? new Date()).toISOString(),
           // Where settings live (a path, never the contents).
-          env_file: process.env.CREATOR_MCP_ENV_FILE || join(process.cwd(), ".env"),
+          env_file: process.env.ASTRO_ENV_FILE || join(process.cwd(), ".env"),
           mac_app: inMacApp(root),
         });
       }

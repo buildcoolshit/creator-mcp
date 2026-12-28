@@ -6,7 +6,7 @@ import { draftCaptionTool } from "./draft-caption.js";
 
 export { getPostAnalyticsTool, bestTimeToPostTool, summarizeCommentsTool, trackDeadlinesTool, draftCaptionTool };
 
-/** All Creator MCP tools, in the order they are listed to clients. All are read-only. */
+/** All Astro tools, in the order they are listed to clients. All are read-only. */
 export const tools = [
   getPostAnalyticsTool,
   bestTimeToPostTool,

@@ -1,4 +1,4 @@
-// Creator MCP app. Plain JS, no build step, no third-party code.
+// Astro app. Plain JS, no build step, no third-party code.
 // All data comes from the local API, which runs the same read-only tools your AI uses.
 // Everything shown from data goes through textContent (never innerHTML).
 
@@ -777,7 +777,7 @@ const ACCOUNTS = {
       "Use an Instagram Business or Creator account linked to a Facebook Page.",
       "Create an app at developers.facebook.com and add the Instagram Graph API.",
       "Generate a token with instagram_basic and instagram_manage_insights, then exchange it for a long-lived one (about 60 days).",
-      "Put the token and your Instagram user ID in your settings file, set CREATOR_MCP_MOCK=0, restart.",
+      "Put the token and your Instagram user ID in your settings file, set ASTRO_MOCK=0, restart.",
     ],
   },
   youtube: {
@@ -789,7 +789,7 @@ const ACCOUNTS = {
       "In Google Cloud, create a project and enable YouTube Data API v3.",
       "Create an API key (restrict it to that API).",
       "Find your channel ID in YouTube Studio → Settings → Channel → Advanced.",
-      "Put both in your settings file, set CREATOR_MCP_MOCK=0, restart.",
+      "Put both in your settings file, set ASTRO_MOCK=0, restart.",
     ],
   },
   github: {
@@ -799,7 +799,7 @@ const ACCOUNTS = {
     env: ["GITHUB_TOKEN", "GITHUB_USERNAME"],
     steps: [
       "Create a fine-grained token at github.com/settings/tokens with read-only Metadata and Issues access (optional, but needed for private repos and assigned issues).",
-      "Put it and your username in your settings file, set CREATOR_MCP_MOCK=0, restart.",
+      "Put it and your username in your settings file, set ASTRO_MOCK=0, restart.",
     ],
   },
   calendar: {
@@ -810,7 +810,7 @@ const ACCOUNTS = {
     steps: [
       "In Google Cloud, enable the Calendar API and create a service account with a JSON key.",
       "Share your calendar with the service account's email (See all event details).",
-      "Put the calendar ID and the path to the JSON key in your settings file, set CREATOR_MCP_MOCK=0, restart.",
+      "Put the calendar ID and the path to the JSON key in your settings file, set ASTRO_MOCK=0, restart.",
     ],
   },
 };
@@ -837,7 +837,7 @@ function pageAccount(el, id) {
         "div",
         { class: "muted" },
         live
-          ? `Creator MCP is reading your real ${a.name} data, read-only.`
+          ? `Astro is reading your real ${a.name} data, read-only.`
           : st?.mode === "mock"
             ? `You're seeing sample data. Connect ${a.name} to see your own numbers.`
             : `${a.name} isn't set up yet, so its tools return a clear error instead of numbers.`,
@@ -849,10 +849,10 @@ function pageAccount(el, id) {
         ? h(
             "p",
             { class: "muted" },
-            "In the menu bar choose Creator MCP → Edit Settings (.env)…, fill in these lines, save, then choose Restart Server.",
+            "In the menu bar choose Astro → Edit Settings (.env)…, fill in these lines, save, then choose Restart Server.",
           )
         : h("p", { class: "muted" }, "Add these lines to the .env file in the creator-mcp folder, then restart."),
-      codeBlock(a.env.map((e) => `${e}=`).join("\n") + "\nCREATOR_MCP_MOCK=0", "Settings lines"),
+      codeBlock(a.env.map((e) => `${e}=`).join("\n") + "\nASTRO_MOCK=0", "Settings lines"),
       h(
         "p",
         { class: "small muted" },
@@ -869,7 +869,7 @@ function pageAccount(el, id) {
 }
 
 const TRY_FIRST =
-  "Use creator-mcp. Call best_time_to_post for Instagram and tell me the best slot, the confidence, and the source it reports. Then call track_deadlines and list what's due this week.";
+  "Use astro. Call best_time_to_post for Instagram and tell me the best slot, the confidence, and the source it reports. Then call track_deadlines and list what's due this week.";
 async function pageAI(el, id) {
   const c = await api("/api/connect");
   const notBuilt = !c.built
@@ -897,7 +897,7 @@ async function pageAI(el, id) {
       h(
         "p",
         { class: "muted", style: { marginTop: "0" } },
-        `${app} runs in the cloud, so it reaches Creator MCP through Tailscale Funnel with a secret token in the link.`,
+        `${app} runs in the cloud, so it reaches Astro through Tailscale Funnel with a secret token in the link.`,
       ),
       h(
         "ol",
@@ -910,7 +910,7 @@ async function pageAI(el, id) {
           c.hosted.token_configured
             ? null
             : codeBlock(
-                `echo "CREATOR_MCP_HTTP_TOKEN=$(openssl rand -hex 24)" >> ${c.mac_app ? JSON.stringify(c.hosted.env_file) : ".env"}`,
+                `echo "ASTRO_HTTP_TOKEN=$(openssl rand -hex 24)" >> ${c.mac_app ? JSON.stringify(c.hosted.env_file) : ".env"}`,
                 "Command",
               ),
         ),
@@ -945,7 +945,7 @@ async function pageAI(el, id) {
           "ol",
           { class: "steps", start: "3" },
           h("li", {}, "Quit Claude fully (⌘Q) and reopen it."),
-          h("li", {}, "Open the tools menu in a new chat: creator-mcp shows 5 tools."),
+          h("li", {}, "Open the tools menu in a new chat: astro shows 5 tools."),
         ),
       ),
       h("h2", {}, "Claude Code"),
@@ -968,8 +968,8 @@ async function pageAI(el, id) {
           "ol",
           { class: "steps" },
           h("li", {}, "On claude.ai: Settings → Connectors → Add custom connector."),
-          h("li", {}, "Name it Creator MCP and paste your connector link."),
-          h("li", {}, "Start a new Duet conversation and check creator-mcp is listed."),
+          h("li", {}, "Name it Astro and paste your connector link."),
+          h("li", {}, "Start a new Duet conversation and check astro is listed."),
         ),
       ),
       ...tryFirst,
@@ -985,7 +985,7 @@ async function pageAI(el, id) {
           "ol",
           { class: "steps" },
           h("li", {}, "ChatGPT → Settings → Apps → Advanced → turn on Developer mode."),
-          h("li", {}, "Create app → name Creator MCP → paste your connector link → authentication None."),
+          h("li", {}, "Create app → name Astro → paste your connector link → authentication None."),
           h("li", {}, "Pick it from the tools menu in a chat."),
         ),
       ),
@@ -1029,7 +1029,7 @@ function pageSettings(el) {
     h(
       "div",
       { class: "card list" },
-      row("Data", st.mode === "mock" ? "Sample data (CREATOR_MCP_MOCK=1)" : "Your real accounts"),
+      row("Data", st.mode === "mock" ? "Sample data (ASTRO_MOCK=1)" : "Your real accounts"),
       row("Access", "Read-only: nothing is ever posted, edited or deleted"),
       row("Caption engine", st.caption_engine === "llm" ? "Claude (falls back to templates)" : "Templates"),
       row("Time zone", TZ),
@@ -1104,7 +1104,7 @@ function renderSidebar(route) {
   const sb = document.getElementById("sidebar");
   const anyLive = st && st.mode === "real" && Object.values(st.credentials_configured || {}).some(Boolean);
   sb.replaceChildren(
-    h("div", { class: "brand" }, h("img", { src: "icon.svg", alt: "" }), "Creator"),
+    h("div", { class: "brand" }, h("img", { src: "icon.svg", alt: "" }), "Astro"),
     ...NAV.map(([id, label, ic]) => link(`#/${id}`, label, ic, route === id)),
     h("div", { class: "section-label" }, "Accounts"),
     ...Object.entries(ACCOUNTS).map(([id, a]) =>
@@ -1195,13 +1195,13 @@ async function render() {
   } catch (err) {
     fresh.append(
       failCard({
-        error: "The app couldn't reach Creator MCP.",
+        error: "The app couldn't reach Astro.",
         hint: "Is npm run app still running? Restart it and reload this page.",
       }),
     );
     console.error(err);
   }
-  document.title = `${document.querySelector(".head h1")?.textContent || "Home"} · Creator MCP`;
+  document.title = `${document.querySelector(".head h1")?.textContent || "Home"} · Astro`;
 }
 
 window.addEventListener("hashchange", () => {

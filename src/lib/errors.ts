@@ -30,7 +30,7 @@ export function missingCredential(connector: string, envVars: string[]): Connect
     connector,
     "MISSING_CREDENTIAL",
     `${connector}: missing credential ${envVars.join(", ")} (mock mode is off).`,
-    `Set ${envVars.join(" and ")} in your environment or .env, or run with CREATOR_MCP_MOCK=1 to use labelled sample data.`,
+    `Set ${envVars.join(" and ")} in your environment or .env, or run with ASTRO_MOCK=1 to use labelled sample data.`,
     envVars,
   );
 }

@@ -53,7 +53,7 @@ export class GitHubConnector implements DeadlineConnector {
     const headers: Record<string, string> = {
       Accept: "application/vnd.github+json",
       "X-GitHub-Api-Version": "2022-11-28",
-      "User-Agent": "creator-mcp",
+      "User-Agent": "astro-mcp",
     };
     if (this.cfg.token) headers.Authorization = `Bearer ${this.cfg.token}`;
     return fetchJson<T>(`${API}${path}`, { connector: "github", headers, authEnvVars: ["GITHUB_TOKEN"] });

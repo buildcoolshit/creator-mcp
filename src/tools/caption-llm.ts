@@ -1,5 +1,5 @@
 /**
- * Optional LLM caption engine (CREATOR_MCP_CAPTION_ENGINE=llm), powered by Claude.
+ * Optional LLM caption engine (ASTRO_CAPTION_ENGINE=llm), powered by Claude.
  *
  * - Off by default. The template engine in caption-logic.ts needs no key and stays the fallback.
  * - Sends ONLY the caption request (topic, platform, tone, cta, keywords) to the Claude API: never
@@ -102,14 +102,14 @@ function explain(err: unknown): CaptionLlmError {
   if (err instanceof Anthropic.AuthenticationError || err instanceof Anthropic.PermissionDeniedError) {
     return new CaptionLlmError(
       "Claude API rejected the credentials.",
-      "Run `ant auth login` (or set ANTHROPIC_API_KEY) for the LLM caption engine, or unset CREATOR_MCP_CAPTION_ENGINE.",
+      "Run `ant auth login` (or set ANTHROPIC_API_KEY) for the LLM caption engine, or unset ASTRO_CAPTION_ENGINE.",
     );
   }
   if (err instanceof Anthropic.RateLimitError) {
     return new CaptionLlmError("Claude API rate limit reached.", "Wait a minute and try again.");
   }
   if (err instanceof Anthropic.NotFoundError) {
-    return new CaptionLlmError("Claude API: model not found.", "Check CREATOR_MCP_LLM_MODEL.");
+    return new CaptionLlmError("Claude API: model not found.", "Check ASTRO_LLM_MODEL.");
   }
   if (err instanceof Anthropic.APIConnectionError) {
     return new CaptionLlmError("Could not reach the Claude API.", "Check your network connection.");
@@ -121,7 +121,7 @@ function explain(err: unknown): CaptionLlmError {
     // The SDK throws before any request when it finds no credentials at all.
     return new CaptionLlmError(
       "No Claude API credentials found.",
-      "Run `ant auth login` (or set ANTHROPIC_API_KEY) for the LLM caption engine, or unset CREATOR_MCP_CAPTION_ENGINE.",
+      "Run `ant auth login` (or set ANTHROPIC_API_KEY) for the LLM caption engine, or unset ASTRO_CAPTION_ENGINE.",
     );
   }
   return new CaptionLlmError("The LLM caption engine failed.", "Check the server logs (stderr).");

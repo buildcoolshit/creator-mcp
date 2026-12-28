@@ -1,4 +1,4 @@
-# Contributing to Creator MCP
+# Contributing to Astro
 
 Thanks for helping. This project values small, well-tested changes over large ones.
 
@@ -14,7 +14,7 @@ npm test
 npm run demo
 ```
 
-No API keys are needed: mock mode (`CREATOR_MCP_MOCK=1`) is the default. To try real connectors, `cp .env.example .env` and fill in only what you need. Never commit `.env`.
+No API keys are needed: mock mode (`ASTRO_MOCK=1`) is the default. To try real connectors, `cp .env.example .env` and fill in only what you need. Never commit `.env`.
 
 ## Scripts
 
@@ -32,7 +32,7 @@ No API keys are needed: mock mode (`CREATOR_MCP_MOCK=1`) is the default. To try 
 
 ## Ground rules
 
-- **Read-only in v1.** Don't add tools that post, edit, schedule or delete. Write actions are a roadmap item and will be gated behind `CREATOR_MCP_ALLOW_WRITES` plus per-tool confirmation.
+- **Read-only in v1.** Don't add tools that post, edit, schedule or delete. Write actions are a roadmap item and will be gated behind `ASTRO_ALLOW_WRITES` plus per-tool confirmation.
 - **Official APIs only.** No scraping, no unofficial endpoints, no password handling.
 - **The contract is fixed.** Tool names, input fields and output shapes live in `src/types.ts` and the tool schemas. Changing them is a breaking change and needs an issue first.
 - **Mock data is always labelled.** Mock connectors must set `isMock: true` so results carry `source: "mock"`, `mock: true` and the note.

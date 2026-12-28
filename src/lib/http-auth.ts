@@ -1,7 +1,7 @@
 /**
  * Access control for HTTP mode (dots, tunnels, Claude Duet / claude.ai custom connectors).
  *
- * With CREATOR_MCP_HTTP_TOKEN set, a request to the MCP endpoint must prove it knows the token, either:
+ * With ASTRO_HTTP_TOKEN set, a request to the MCP endpoint must prove it knows the token, either:
  *   - header  `Authorization: Bearer <token>`   (Claude Code, Codex, Cursor, curl), or
  *   - path    `/mcp/<token>`                     (clients that only take a URL, e.g. custom connectors).
  * Without a token, only plain `/mcp` is served, and real-data mode refuses to start (see httpStartupError).
@@ -47,7 +47,7 @@ export function checkHttpAuth(
     return {
       ok: false,
       status: 401,
-      message: "Unauthorized. Send `Authorization: Bearer <CREATOR_MCP_HTTP_TOKEN>` or use the /mcp/<token> URL.",
+      message: "Unauthorized. Send `Authorization: Bearer <ASTRO_HTTP_TOKEN>` or use the /mcp/<token> URL.",
     };
   }
   return notFound;
@@ -56,10 +56,10 @@ export function checkHttpAuth(
 /** Returns an error message when HTTP mode must not start, else null. */
 export function httpStartupError(opts: { mock: boolean; token: string | undefined }): string | null {
   if (opts.token !== undefined && opts.token.length < 24) {
-    return "CREATOR_MCP_HTTP_TOKEN is too short (min 24 characters). Generate one with: openssl rand -hex 24";
+    return "ASTRO_HTTP_TOKEN is too short (min 24 characters). Generate one with: openssl rand -hex 24";
   }
   if (!opts.mock && !opts.token) {
-    return "HTTP mode with real data (CREATOR_MCP_MOCK=0) needs CREATOR_MCP_HTTP_TOKEN. Generate one with: openssl rand -hex 24";
+    return "HTTP mode with real data (ASTRO_MOCK=0) needs ASTRO_HTTP_TOKEN. Generate one with: openssl rand -hex 24";
   }
   return null;
 }

@@ -45,7 +45,7 @@ export const draftCaptionTool: ToolDefinition<typeof draftCaptionInput> = {
   name: "draft_caption",
   title: "Draft caption",
   description:
-    "Draft exactly 3 caption variants (curiosity, bold-claim, story) for a post topic, each with a hook, body, comment question, 5-8 hashtags, a seed comment and a ready-to-paste full caption. Use it when the creator wants caption ideas; by default output is deterministic template text (no account data needed); with CREATOR_MCP_CAPTION_ENGINE=llm it is written by Claude and falls back to templates on any error. The creator should review captions before posting.",
+    "Draft exactly 3 caption variants (curiosity, bold-claim, story) for a post topic, each with a hook, body, comment question, 5-8 hashtags, a seed comment and a ready-to-paste full caption. Use it when the creator wants caption ideas; by default output is deterministic template text (no account data needed); with ASTRO_CAPTION_ENGINE=llm it is written by Claude and falls back to templates on any error. The creator should review captions before posting.",
   inputSchema: draftCaptionInput,
   readOnly: true,
   async handler(input, ctx) {

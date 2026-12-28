@@ -3,13 +3,13 @@
 <plist version="1.0">
 <dict>
   <key>CFBundleName</key>
-  <string>Creator MCP</string>
+  <string>Astro</string>
   <key>CFBundleDisplayName</key>
-  <string>Creator MCP</string>
+  <string>Astro</string>
   <key>CFBundleIdentifier</key>
-  <string>com.buildcoolshit.creator-mcp</string>
+  <string>com.buildcoolshit.astro</string>
   <key>CFBundleExecutable</key>
-  <string>CreatorMCP</string>
+  <string>Astro</string>
   <key>CFBundleIconFile</key>
   <string>AppIcon</string>
   <key>CFBundlePackageType</key>
